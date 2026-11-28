@@ -115,7 +115,7 @@ post_cta:
   # 出口：博客式收尾——先让人能提问，再让人能继续读
   links:
     - text: 邮件聊
-      url: mailto:parit@sina.com
+      url: mailto:admin@rhua.net
       primary: true
     - text: 看全部折腾记录
       url: /archives/
