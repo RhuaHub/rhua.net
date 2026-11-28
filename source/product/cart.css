@@ -83,3 +83,23 @@
 .np-submit:disabled{opacity:.6;cursor:wait}
 .np-copy-all{border-color:var(--text-op,#ddd);color:var(--text-sub,#777)}
 .np-copy-all:hover{background:var(--muted-bg,#f7f5ef);color:var(--text,#333)}
+
+/* 付款关联与订单查询 */
+.np-head-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.np-ghost{border:1px solid #b8860b;color:#b8860b;background:transparent;padding:11px 18px;border-radius:8px;font-size:14px;cursor:pointer}
+.np-ghost:hover{background:#b8860b;color:#fff}
+.np-note-copy{width:100%;border:1px dashed #b8860b;color:#b8860b;background:rgba(184,134,11,.05);border-radius:6px;padding:8px;font-size:12px;cursor:pointer;margin-bottom:10px}
+.np-note-copy:hover{background:rgba(184,134,11,.12)}
+.np-paid-block{margin-top:14px;padding-top:14px;border-top:1px dashed var(--text-op,#e0d8c8)}
+.np-paid-block input{width:100%;box-sizing:border-box;border:1px solid var(--text-op,#ddd);background:var(--card-bg,#fff);color:var(--text,#333);border-radius:6px;padding:9px 11px;font-size:13px;outline:none;margin-bottom:8px}
+.np-paid-block input:focus{border-color:#b8860b}
+.np-paid-btn{width:100%;border:0;background:#b8860b;color:#fff;border-radius:6px;padding:10px;font-size:14px;cursor:pointer}
+.np-paid-btn:disabled{background:#c9c9c9;cursor:not-allowed}
+.np-query-result{margin-top:14px}
+.np-q-note{font-size:13px;color:var(--text-sub,#888);padding:10px 0}
+.np-q-card{text-align:left;background:var(--muted-bg,#f7f5ef);border-radius:10px;padding:16px}
+.np-q-status{font-size:17px;font-weight:600;color:#b8860b;margin-bottom:6px}
+.np-q-no{font-size:12px;color:var(--text-sub,#888);margin-bottom:10px}
+.np-q-line{font-size:13px;padding:3px 0}
+.np-q-total{font-size:13px;border-top:1px solid var(--text-op,#e0d8c8);margin-top:10px;padding-top:8px}
+.np-q-paid{font-size:12px;color:#8a8175;margin-top:6px}

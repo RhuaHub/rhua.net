@@ -12,6 +12,7 @@
 
   var KEY = 'n100_cart_v1';
   var INFO_KEY = 'n100_ship_v1';
+  var LAST_KEY = 'n100_last_order_v1';
   var root = document.getElementById('n100-shop');
   if (!root) return;
 
@@ -38,7 +39,9 @@
 
   var cart = load(KEY);
   var ship = load(INFO_KEY);
+  var last = load(LAST_KEY);
   var orderNo = '';
+  var submitted = false; // 当前订单号是否已成功提交到后端
 
   function totalQty() {
     var n = 0;
@@ -70,6 +73,9 @@
       '收货地址：' + (ship.addr || '');
   }
 
+  // 支付备注：微信转账时填这个，卖家据此关联订单
+  function payNote() { return 'NS' + orderNo.replace(/^NS/, '') + ' ' + (ship.phone || ''); }
+
   function render() {
     var cards = GOODS.map(function (g) {
       return '<div class="np-card">' +
@@ -88,7 +94,7 @@
       return '<div class="np-item">' +
         '<div class="np-item-main">' +
           '<div class="np-item-name">' + esc(g.name) + '</div>' +
-          '<div class="np-item-price">' + yuan(g.price) + '</div>' +
+          '<div class="np-item-price">' + yuan(g.price * cart[k]) + '</div>' +
         '</div>' +
         '<div class="np-item-ops">' +
           '<div class="np-stepper">' +
@@ -110,12 +116,15 @@
             '<h1 class="np-title">N100 迷你主机</h1>' +
             '<p class="np-sub">BSLAY MINIPC-12 · 赛扬 N100 · 8 档配置可选</p>' +
             '<div class="np-from">售价 <strong>' + yuan(GOODS[0].price) + '</strong> 起</div>' +
-            '<button class="np-primary" data-open="cart">去购物车 <span class="np-count" id="np-count">' + totalQty() + '</span></button>' +
+            '<div class="np-head-actions">' +
+              '<button class="np-primary" data-open="cart">去购物车 <span class="np-count" id="np-count">' + totalQty() + '</span></button>' +
+              '<button class="np-ghost" data-open="query">查订单状态</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<h2 class="np-section-title">选择配置</h2>' +
         '<div class="np-grid">' + cards + '</div>' +
-        '<div class="np-tip">价格含税，默认发顺丰。下单后请通过微信付款，付款后把订单信息发给卖家确认发货。</div>' +
+        '<div class="np-tip">价格含税，默认发顺丰。微信转账请在备注里填写订单号，付款后点「我已付款」登记，卖家核对到账后发货。</div>' +
       '</div>' +
 
       '<div class="np-mask" id="np-mask" data-close="1"></div>' +
@@ -139,7 +148,7 @@
           '<h3>微信支付</h3>' +
           '<div class="np-pay-amount">' + yuan(totalPrice()) + '</div>' +
           '<div class="np-qr"><img src="/img/wechat-pay-qr.png" alt="微信收款码"></div>' +
-          '<p class="np-pay-hint">请用微信扫一扫付款</p>' +
+          '<p class="np-pay-hint">微信扫码付款，转账备注请填下面这串订单号</p>' +
           '<div class="np-form-title">收货信息</div>' +
           '<div class="np-form">' +
             '<input id="np-name" type="text" maxlength="30" placeholder="收货人姓名" value="' + esc(ship.name) + '">' +
@@ -148,10 +157,28 @@
           '</div>' +
           '<div class="np-order"><span>订单号</span><code id="np-order-no">' + esc(orderNo) + '</code>' +
             '<button data-copy="1" id="np-copy">复制</button></div>' +
+          '<button class="np-note-copy" data-copynote="1">复制付款备注（订单号+手机号）</button>' +
           '<button class="np-submit" data-submit="1">提交订单</button>' +
-          '<button class="np-copy-all" data-copyall="1">或：复制订单信息发给卖家</button>' +
+          '<div class="np-paid-block" id="np-paid-block">' +
+            '<div class="np-form-title">已付款？登记一下，卖家会优先核对</div>' +
+            '<input id="np-paid-ref" type="text" maxlength="40" placeholder="微信账单尾号/交易单号后几位（选填）">' +
+            '<button class="np-paid-btn" data-paid="1" id="np-paid-btn" disabled>我已付款 · 登记</button>' +
+          '</div>' +
           '<div class="np-msg" id="np-msg"></div>' +
-          '<p class="np-pay-note">付款后请把订单信息发给卖家，确认后发货。</p>' +
+          '<p class="np-pay-note">提交订单后即可登记。登记仅表示你已付款，卖家核对微信到账后会把状态改为「已付款」并安排发货。</p>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="np-modal" id="np-query-modal" role="dialog" aria-modal="true" aria-label="查询订单">' +
+        '<div class="np-modal-inner">' +
+          '<button class="np-x np-modal-x" data-close="1">×</button>' +
+          '<h3>查订单状态</h3>' +
+          '<div class="np-form">' +
+            '<input id="np-q-order" type="text" maxlength="40" placeholder="订单号，如 NS12345678' + (last.orderNo ? '（上次：' + esc(last.orderNo) + '）' : '') + '" value="' + esc(last.orderNo || '') + '">' +
+            '<input id="np-q-phone" type="tel" maxlength="20" placeholder="下单手机号" value="' + esc(ship.phone || '') + '">' +
+          '</div>' +
+          '<button class="np-submit" data-query="1" id="np-query-btn">查询</button>' +
+          '<div class="np-query-result" id="np-query-result"></div>' +
         '</div>' +
       '</div>';
   }
@@ -161,7 +188,12 @@
     if (!el) return;
     el.textContent = text;
     el.classList.add('on');
-    setTimeout(function () { el.textContent = ''; el.classList.remove('on'); }, 2500);
+    setTimeout(function () { el.textContent = ''; el.classList.remove('on'); }, 3000);
+  }
+  function qmsg(text) {
+    var el = document.getElementById('np-query-result');
+    if (!el) return;
+    el.innerHTML = '<div class="np-q-note">' + esc(text) + '</div>';
   }
   function copy(text, btn, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -198,7 +230,12 @@
       btn.disabled = false;
       btn.textContent = oldText;
       if (res.ok) {
-        msg('订单已提交，请完成付款');
+        submitted = true;
+        last = { orderNo: orderNo, phone: ship.phone };
+        save(LAST_KEY, last);
+        var pb = document.getElementById('np-paid-btn');
+        if (pb) pb.disabled = false;
+        msg('订单已提交，请付款后点「我已付款」登记');
       } else {
         msg('提交失败：' + (res.error || '未知错误') + '，请复制订单信息发给卖家');
       }
@@ -207,6 +244,77 @@
       btn.textContent = oldText;
       msg('网络异常，请复制订单信息发给卖家');
     });
+  }
+
+  // 买家登记已付款：写 D1 + 同步飞书待核对
+  function registerPaid(btn) {
+    if (!submitted) { msg('请先提交订单'); return; }
+    var refEl = document.getElementById('np-paid-ref');
+    var paidRef = refEl ? refEl.value.trim() : '';
+    var oldText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '登记中...';
+    fetch('/api/order/paid', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderNo: orderNo, phone: ship.phone, paidRef: paidRef })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      btn.disabled = false;
+      btn.textContent = oldText;
+      if (res.ok) {
+        msg(res.duplicate ? '已登记过，等待卖家核对' : '登记成功，等待卖家核对到账');
+      } else {
+        msg('登记失败：' + (res.error || '未知错误'));
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = oldText;
+      msg('网络异常，登记失败');
+    });
+  }
+
+  var STATUS_TEXT = {
+    '待确认': '待付款',
+    '待核对': '已登记付款 · 卖家核对中',
+    '已付款': '卖家已确认收款 · 待发货',
+    '已发货': '已发货',
+    '已完成': '已完成',
+    '已取消': '已取消'
+  };
+  function queryOrder(btn) {
+    var no = (document.getElementById('np-q-order') || {}).value;
+    var phone = (document.getElementById('np-q-phone') || {}).value;
+    no = String(no || '').trim();
+    phone = String(phone || '').trim();
+    if (!no || !phone) { qmsg('请填写订单号和手机号'); return; }
+    last = { orderNo: no, phone: phone };
+    save(LAST_KEY, last);
+    var oldText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '查询中...';
+    fetch('/api/order/query?orderNo=' + encodeURIComponent(no) + '&phone=' + encodeURIComponent(phone))
+      .then(function (r) { return r.json(); }).then(function (res) {
+        btn.disabled = false;
+        btn.textContent = oldText;
+        var el = document.getElementById('np-query-result');
+        if (!el) return;
+        if (!res.ok) { qmsg(res.error || '查询失败'); return; }
+        var lines = (res.items || []).map(function (it) {
+          return '<div class="np-q-line">' + esc(it.config_name) + ' ×' + it.qty + ' · ' + yuan(it.amount) + '</div>';
+        }).join('');
+        el.innerHTML =
+          '<div class="np-q-card">' +
+            '<div class="np-q-status">' + esc(STATUS_TEXT[res.status] || res.status) + '</div>' +
+            '<div class="np-q-no">订单号 ' + esc(res.orderNo) + '</div>' +
+            lines +
+            '<div class="np-q-total">合计 ' + yuan(res.amount) + ' · 下单 ' + esc(res.createdAt || '') + '</div>' +
+            (res.paidAt ? '<div class="np-q-paid">付款登记 ' + esc(res.paidAt) + '</div>' : '') +
+          '</div>';
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = oldText;
+        qmsg('网络异常，查询失败');
+      });
   }
 
   function syncShip() {
@@ -223,14 +331,22 @@
     document.getElementById('np-mask').classList.add('on');
     if (which === 'cart') document.getElementById('np-drawer').classList.add('on');
     if (which === 'pay') {
-      if (!orderNo) orderNo = 'NS' + Date.now().toString().slice(-8) + Math.floor(Math.random() * 900 + 100);
+      if (!orderNo) { orderNo = 'NS' + Date.now().toString().slice(-8) + Math.floor(Math.random() * 900 + 100); submitted = false; }
+      var pb = document.getElementById('np-paid-btn');
+      if (pb) pb.disabled = !submitted;
       document.getElementById('np-modal').classList.add('on');
+    }
+    if (which === 'query') {
+      var el = document.getElementById('np-query-result');
+      if (el) el.innerHTML = '';
+      document.getElementById('np-query-modal').classList.add('on');
     }
   }
   function closeAll() {
     document.getElementById('np-mask').classList.remove('on');
     document.getElementById('np-drawer').classList.remove('on');
-    document.getElementById('np-modal').classList.remove('on');
+    var m = document.getElementById('np-modal'); if (m) m.classList.remove('on');
+    var q = document.getElementById('np-query-modal'); if (q) q.classList.remove('on');
   }
 
   root.addEventListener('input', function (e) {
@@ -248,19 +364,19 @@
     if (minus) {
       cart[minus] = (cart[minus] || 0) - 1;
       if (cart[minus] <= 0) delete cart[minus];
-      orderNo = ''; save(KEY, cart); render(); return;
+      orderNo = ''; submitted = false; save(KEY, cart); render(); return;
     }
     var plus = t.getAttribute('data-plus');
     if (plus) {
       cart[plus] = (cart[plus] || 0) + 1;
-      orderNo = ''; save(KEY, cart); render(); return;
+      orderNo = ''; submitted = false; save(KEY, cart); render(); return;
     }
     var del = t.getAttribute('data-del');
     if (del) {
-      delete cart[del]; orderNo = ''; save(KEY, cart); render(); return;
+      delete cart[del]; orderNo = ''; submitted = false; save(KEY, cart); render(); return;
     }
     if (t.getAttribute('data-clear')) {
-      cart = {}; orderNo = ''; save(KEY, cart); render(); return;
+      cart = {}; orderNo = ''; submitted = false; save(KEY, cart); render(); return;
     }
     var op = t.getAttribute('data-open');
     if (op) { open(op); return; }
@@ -268,16 +384,19 @@
     if (t.getAttribute('data-copy')) {
       copy(document.getElementById('np-order-no').textContent, t); return;
     }
+    if (t.getAttribute('data-copynote')) {
+      copy(payNote(), t, function () { msg('付款备注已复制，转账时粘贴到备注栏'); }); return;
+    }
     if (t.getAttribute('data-submit')) {
       submitOrder(t);
       return;
     }
-    if (t.getAttribute('data-copyall')) {
-      syncShip();
-      if (!ship.name || !ship.phone || !ship.addr) {
-        msg('请先填写收货人、手机号和收货地址'); return;
-      }
-      copy(orderText(), t, function () { msg('订单信息已复制，发给卖家即可'); });
+    if (t.getAttribute('data-paid')) {
+      registerPaid(t);
+      return;
+    }
+    if (t.getAttribute('data-query')) {
+      queryOrder(t);
       return;
     }
   });
