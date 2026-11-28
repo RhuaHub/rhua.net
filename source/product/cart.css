@@ -52,6 +52,7 @@
 .np-modal-x{position:absolute;top:12px;right:14px}
 .np-modal h3{margin:0 0 14px;font-size:19px}
 .np-pay-amount{color:#b8860b;font-size:32px;font-weight:600;margin-bottom:16px}
+.np-pay-block{margin-top:14px;padding-top:14px;border-top:1px dashed var(--text-op,#e0d8c8)}
 .np-pay-now{width:100%;border:0;background:linear-gradient(135deg,#c8971b,#b8860b);color:#fff;border-radius:10px;padding:14px;font-size:17px;font-weight:600;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 12px rgba(184,134,11,.22)}
 .np-pay-now:hover{opacity:.9}
 .np-pay-now:disabled{background:#c9c9c9;box-shadow:none;cursor:not-allowed}

@@ -150,13 +150,6 @@
           '<button class="np-x np-modal-x" data-close="1">×</button>' +
           '<h3>微信支付</h3>' +
           '<div class="np-pay-amount">' + yuan(totalPrice()) + '</div>' +
-          '<button class="np-pay-now" data-paynow="1" id="np-pay-now">微信付款 · ' + yuan(totalPrice()) + '</button>' +
-          '<p class="np-pay-hint">点付款按钮唤起微信收款，转账备注请填订单号（可一键复制）</p>' +
-          '<div class="np-qr-wrap" id="np-qr-wrap" hidden>' +
-            '<div class="np-qr"><img src="/img/wechat-pay-qr.png" alt="微信收款码"></div>' +
-            '<p class="np-qr-tip">若付款按钮打不开，请用微信扫此码付款</p>' +
-          '</div>' +
-          '<button class="np-qr-toggle" data-qrToggle="1" id="np-qr-toggle">打不开？显示收款码</button>' +
           '<div class="np-form-title">收货信息</div>' +
           '<div class="np-form">' +
             '<input id="np-name" type="text" maxlength="30" placeholder="收货人姓名" value="' + esc(ship.name) + '">' +
@@ -167,6 +160,16 @@
             '<button data-copy="1" id="np-copy">复制</button></div>' +
           '<button class="np-note-copy" data-copynote="1">复制付款备注（订单号+手机号）</button>' +
           '<button class="np-submit" data-submit="1">提交订单</button>' +
+          '<div class="np-pay-block" id="np-pay-block">' +
+            '<div class="np-form-title">提交订单后，点按钮付款</div>' +
+            '<button class="np-pay-now" data-paynow="1" id="np-pay-now" disabled>微信付款 · ' + yuan(totalPrice()) + '</button>' +
+            '<p class="np-pay-hint">点付款按钮唤起微信收款，转账备注请填订单号（可一键复制）</p>' +
+            '<div class="np-qr-wrap" id="np-qr-wrap" hidden>' +
+              '<div class="np-qr"><img src="/img/wechat-pay-qr.png" alt="微信收款码"></div>' +
+              '<p class="np-qr-tip">若付款按钮打不开，请用微信扫此码付款</p>' +
+            '</div>' +
+            '<button class="np-qr-toggle" data-qrToggle="1" id="np-qr-toggle">打不开？显示收款码</button>' +
+          '</div>' +
           '<div class="np-paid-block" id="np-paid-block">' +
             '<div class="np-form-title">已付款？登记一下，卖家会优先核对</div>' +
             '<input id="np-paid-ref" type="text" maxlength="40" placeholder="微信账单尾号/交易单号后几位（选填）">' +
@@ -369,6 +372,8 @@
     if (which === 'cart') document.getElementById('np-drawer').classList.add('on');
     if (which === 'pay') {
       if (!orderNo) { orderNo = 'NS' + Date.now().toString().slice(-8) + Math.floor(Math.random() * 900 + 100); submitted = false; }
+      var noEl = document.getElementById('np-order-no');
+      if (noEl) noEl.textContent = orderNo;
       var pb = document.getElementById('np-paid-btn');
       if (pb) pb.disabled = !submitted;
       var payBtn = document.getElementById('np-pay-now');
