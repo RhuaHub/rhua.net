@@ -13,6 +13,9 @@
   var KEY = 'n100_cart_v1';
   var INFO_KEY = 'n100_ship_v1';
   var LAST_KEY = 'n100_last_order_v1';
+  // 从微信收款码解出的收款链接（wxp:// 仅微信内可唤起）
+  var WX_PAY_URL = 'wxp://f2f0AcUZ7uaXo_npYoSaB1o8e9dZgTVtFjV0ivqY5fbgQ9nUOhLW7oT21ZxSreNVbkAf';
+  function inWeChat() { return /MicroMessenger/i.test(navigator.userAgent || ''); }
   var root = document.getElementById('n100-shop');
   if (!root) return;
 
@@ -147,8 +150,13 @@
           '<button class="np-x np-modal-x" data-close="1">×</button>' +
           '<h3>微信支付</h3>' +
           '<div class="np-pay-amount">' + yuan(totalPrice()) + '</div>' +
-          '<div class="np-qr"><img src="/img/wechat-pay-qr.png" alt="微信收款码"></div>' +
-          '<p class="np-pay-hint">微信扫码付款，转账备注请填下面这串订单号</p>' +
+          '<button class="np-pay-now" data-paynow="1" id="np-pay-now">微信付款 · ' + yuan(totalPrice()) + '</button>' +
+          '<p class="np-pay-hint">点付款按钮唤起微信收款，转账备注请填订单号（可一键复制）</p>' +
+          '<div class="np-qr-wrap" id="np-qr-wrap" hidden>' +
+            '<div class="np-qr"><img src="/img/wechat-pay-qr.png" alt="微信收款码"></div>' +
+            '<p class="np-qr-tip">若付款按钮打不开，请用微信扫此码付款</p>' +
+          '</div>' +
+          '<button class="np-qr-toggle" data-qrToggle="1" id="np-qr-toggle">打不开？显示收款码</button>' +
           '<div class="np-form-title">收货信息</div>' +
           '<div class="np-form">' +
             '<input id="np-name" type="text" maxlength="30" placeholder="收货人姓名" value="' + esc(ship.name) + '">' +
@@ -205,6 +213,33 @@
       msg('当前浏览器不支持自动复制，请手动选择文本复制');
     }
   }
+  // 付款按钮：先复制备注到剪贴板，再唤起微信收款
+  function payNow() {
+    syncShip();
+    if (!submitted) { msg('请先提交订单，再点付款'); return; }
+    var note = payNote();
+    function go() {
+      if (inWeChat()) {
+        window.location.href = WX_PAY_URL;
+      } else {
+        var wrap = document.getElementById('np-qr-wrap');
+        if (wrap) wrap.hidden = false;
+        var tg = document.getElementById('np-qr-toggle');
+        if (tg) tg.hidden = true;
+        msg('请在微信中打开本页点付款，或长按下方收款码用微信扫码');
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(note).then(function () {
+        msg('付款备注已复制，粘贴到转账备注栏');
+        go();
+      }).catch(function () { msg('复制失败，付款备注：' + note); go(); });
+    } else {
+      msg('请手动复制付款备注：' + note);
+      go();
+    }
+  }
+
   function submitOrder(btn) {
     syncShip();
     if (!ship.name || !ship.phone || !ship.addr) {
@@ -235,7 +270,9 @@
         save(LAST_KEY, last);
         var pb = document.getElementById('np-paid-btn');
         if (pb) pb.disabled = false;
-        msg('订单已提交，请付款后点「我已付款」登记');
+        var payBtn = document.getElementById('np-pay-now');
+        if (payBtn) payBtn.disabled = false;
+        msg('订单已提交，点付款按钮唤起微信');
       } else {
         msg('提交失败：' + (res.error || '未知错误') + '，请复制订单信息发给卖家');
       }
@@ -334,6 +371,8 @@
       if (!orderNo) { orderNo = 'NS' + Date.now().toString().slice(-8) + Math.floor(Math.random() * 900 + 100); submitted = false; }
       var pb = document.getElementById('np-paid-btn');
       if (pb) pb.disabled = !submitted;
+      var payBtn = document.getElementById('np-pay-now');
+      if (payBtn) payBtn.disabled = !submitted;
       document.getElementById('np-modal').classList.add('on');
     }
     if (which === 'query') {
@@ -386,6 +425,16 @@
     }
     if (t.getAttribute('data-copynote')) {
       copy(payNote(), t, function () { msg('付款备注已复制，转账时粘贴到备注栏'); }); return;
+    }
+    if (t.getAttribute('data-paynow')) { payNow(); return; }
+    if (t.getAttribute('data-qrtoggle')) {
+      var wrap = document.getElementById('np-qr-wrap');
+      var tg = document.getElementById('np-qr-toggle');
+      if (wrap) {
+        wrap.hidden = !wrap.hidden;
+        if (tg) tg.textContent = wrap.hidden ? '打不开？显示收款码' : '收起收款码';
+      }
+      return;
     }
     if (t.getAttribute('data-submit')) {
       submitOrder(t);
