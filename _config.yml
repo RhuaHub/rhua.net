@@ -31,7 +31,6 @@ code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
   - yb/**
-  - th/**
 
 # 访问统计
 # Cloudflare Web Analytics 令牌配置在 _config.butterfly.yml 的 cloudflare_analytics
