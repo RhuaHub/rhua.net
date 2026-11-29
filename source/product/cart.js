@@ -296,6 +296,7 @@
 
   function submitOrder(btn) {
     syncShip();
+    if (submitted) { msg('订单已提交，无需重复提交'); return; }
     if (!ship.name || !ship.phone || !ship.addr) {
       msg('请先填写收货人、手机号和收货地址');
       return;
@@ -316,9 +317,9 @@
         name: ship.name, phone: ship.phone, addr: ship.addr, amount: totalPrice()
       })
     }).then(function (r) { return r.json(); }).then(function (res) {
-      btn.disabled = false;
-      btn.textContent = oldText;
       if (res.ok) {
+        btn.disabled = true;
+        btn.textContent = '已提交';
         submitted = true;
         last = { orderNo: orderNo, phone: ship.phone };
         save(LAST_KEY, last);
@@ -326,8 +327,10 @@
         if (pb) pb.disabled = false;
         var payBtn = document.getElementById('np-pay-now');
         if (payBtn) payBtn.disabled = false;
-        msg('订单已提交，点付款按钮唤起微信');
+        msg(res.duplicate ? '订单已提交过，无需重复提交' : '订单已提交，点付款按钮唤起微信');
       } else {
+        btn.disabled = false;
+        btn.textContent = oldText;
         msg('提交失败：' + (res.error || '未知错误') + '，请复制订单信息发给卖家');
       }
     }).catch(function () {
@@ -436,6 +439,8 @@
       if (pb) pb.disabled = !submitted;
       var payBtn = document.getElementById('np-pay-now');
       if (payBtn) payBtn.disabled = !submitted;
+      var sb = document.querySelector('#np-modal [data-submit]');
+      if (sb) { sb.disabled = !!submitted; sb.textContent = submitted ? '已提交' : '提交订单'; }
       if (modal) modal.classList.add('on');
     }
     if (which === 'query') {
