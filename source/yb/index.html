@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仪表盘数字模板工具</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #1c1f22; color: #e8ecef;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .card {
+    max-width: 560px; width: 100%; background: #26292d; border-radius: 12px;
+    padding: 28px 30px;
+  }
+  h1 { font-size: 20px; margin: 0 0 8px; font-weight: 600; }
+  .sub { font-size: 13px; color: #9aa4ab; margin: 0 0 20px; line-height: 1.7; }
+  .glow {
+    color: #eef5e8;
+    text-shadow: 0 0 3px rgba(210,235,210,.9), 0 0 8px rgba(160,205,165,.75);
+  }
+  .preview {
+    display: block; border-radius: 8px; overflow: hidden; margin-bottom: 20px;
+    border: 1px solid #3a4046;
+  }
+  .preview img { display: block; width: 100%; }
+  a.btn {
+    display: inline-block; background: #2f6f4f; color: #fff; text-decoration: none;
+    border-radius: 6px; padding: 10px 22px; font-size: 14px;
+  }
+  a.btn:hover { background: #38865f; }
+  .files { margin-top: 20px; font-size: 12px; color: #7d878d; line-height: 2; }
+  .files a { color: #9fc4a8; text-decoration: none; }
+  .files a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>仪表盘数字模板工具</h1>
+    <p class="sub">基于底图叠加 DSEG7 数码管字体图层，直接改数字即可合成<br>
+      <span class="glow">16:36</span>&nbsp;&nbsp;<span class="glow">74237</span> —— 时间、里程两个独立图层，可调字号与位置</p>
+    <a class="btn" href="仪表盘模板.html">打开编辑器 →</a>
+    <div class="preview">
+      <img src="dashboard_base.png" alt="底图预览">
+    </div>
+    <div class="files">
+      文件：<a href="仪表盘模板.html">仪表盘模板.html</a> ·
+      <a href="dashboard_base.png">dashboard_base.png</a> ·
+      <a href="fonts/DSEG7Classic-Bold.woff2">DSEG7 字体</a>
+    </div>
+  </div>
+</body>
+</html>

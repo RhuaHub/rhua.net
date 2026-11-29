@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>仪表盘时间 / 里程模板</title>
 <style>
   @font-face {
@@ -35,11 +36,11 @@
     padding: 6px 10px; letter-spacing: 2px; width: 130px;
   }
   input[type="range"] { width: 110px; }
-  button {
-    background: #2f6f4f; color: #fff; border: none; border-radius: 6px;
-    padding: 9px 18px; font-size: 14px; cursor: pointer;
-  }
+  button { background: #2f6f4f; color: #fff; border: none; border-radius: 6px;
+    padding: 9px 18px; font-size: 14px; cursor: pointer; }
   button:hover { background: #38865f; }
+  button.ghost { background: transparent; color: #9aa4ab; border: 1px solid #3a4046; }
+  button.ghost:hover { color: #e8ecef; border-color: #55606a; background: transparent; }
   .stage-wrap { position: relative; }
   #stage {
     position: relative; transform-origin: top left;
@@ -93,8 +94,12 @@
 
     <div class="group">
       <label>&nbsp;</label>
-      <button id="exportBtn">导出 PNG</button>
-      <span class="hint">导出为原始分辨率图片</span>
+      <div class="row">
+        <button id="nowBtn">填当前时间</button>
+        <button id="resetBtn" class="ghost">恢复默认</button>
+        <button id="exportBtn">导出 PNG</button>
+      </div>
+      <span class="hint">导出为原始分辨率图片 · 调整参数自动保存</span>
     </div>
   </div>
 
@@ -107,13 +112,26 @@
   </div>
 
 <script>
-  const W = 1773, H = 1330;
+  const W = 1773, H = 1330, STORE_KEY = 'yb-dashboard-state';
   const $ = id => document.getElementById(id);
 
-  const state = {
+  const DEFAULTS = {
     time: { text: '16:36', size: 46, x: 732, y: 1023, scale: 0.79 },
     odo:  { text: '74237', size: 46, x: 950, y: 1023, scale: 0.79 }
   };
+
+  // 载入本地保存的参数
+  let state;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+    state = saved && saved.time && saved.odo
+      ? { time: { ...DEFAULTS.time, ...saved.time }, odo: { ...DEFAULTS.odo, ...saved.odo } }
+      : JSON.parse(JSON.stringify(DEFAULTS));
+  } catch { state = JSON.parse(JSON.stringify(DEFAULTS)); }
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+  }
 
   function applyLayer(layer, cfg) {
     layer.textContent = cfg.text;
@@ -128,21 +146,44 @@
     applyLayer($('layerOdo'), state.odo);
   }
 
-  // 时间输入
-  $('timeInput').addEventListener('input', e => { state.time.text = e.target.value; render(); });
-  $('odoInput').addEventListener('input', e => { state.odo.text = e.target.value; render(); });
-
-  function bindRange(inputId, key, prop, cfg) {
-    $(inputId).addEventListener('input', e => {
-      cfg[prop] = Number(e.target.value); render();
+  // 输入绑定（输入框 + 滑块统一走这里，自动持久化）
+  function bind(inputId, key, prop) {
+    const el = $(inputId);
+    el.value = state[key][prop];
+    el.addEventListener('input', e => {
+      const v = prop === 'text' ? e.target.value : Number(e.target.value);
+      if (!Number.isNaN(v)) { state[key][prop] = v; render(); saveState(); }
     });
   }
-  bindRange('timeSize', 'time', 'size', state.time);
-  bindRange('timeX', 'time', 'x', state.time);
-  bindRange('timeY', 'time', 'y', state.time);
-  bindRange('odoSize', 'odo', 'size', state.odo);
-  bindRange('odoX', 'odo', 'x', state.odo);
-  bindRange('odoY', 'odo', 'y', state.odo);
+  for (const key of ['time', 'odo']) {
+    const sfx = key === 'time' ? 'time' : 'odo';
+    bind(`${sfx}Input`, key, 'text');
+    bind(`${sfx}Size`, key, 'size');
+    bind(`${sfx}X`, key, 'x');
+    bind(`${sfx}Y`, key, 'y');
+  }
+
+  // 填当前时间
+  $('nowBtn').addEventListener('click', () => {
+    const t = new Date();
+    const text = String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
+    state.time.text = text;
+    $('timeInput').value = text;
+    render(); saveState();
+  });
+
+  // 恢复默认
+  $('resetBtn').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(DEFAULTS));
+    localStorage.removeItem(STORE_KEY);
+    for (const key of ['time', 'odo']) {
+      $(key === 'time' ? 'timeInput' : 'odoInput').value = state[key].text;
+      $(key === 'time' ? 'timeSize' : 'odoSize').value = state[key].size;
+      $(key === 'time' ? 'timeX' : 'odoX').value = state[key].x;
+      $(key === 'time' ? 'timeY' : 'odoY').value = state[key].y;
+    }
+    render();
+  });
 
   // 预览缩放，适配窗口
   function fit() {
@@ -156,6 +197,9 @@
 
   // 导出 PNG（原始分辨率）
   $('exportBtn').addEventListener('click', async () => {
+    // 确保字体已加载，避免 canvas 回退到 monospace
+    try { await document.fonts.load(`bold 46px 'DSEG7'`); } catch {}
+
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
@@ -164,15 +208,19 @@
     await img.decode();
     ctx.drawImage(img, 0, 0, W, H);
 
+    // 双层发光，贴近预览的 text-shadow 效果
     ctx.textBaseline = 'top';
     ctx.fillStyle = '#eef5e8';
-    ctx.shadowColor = 'rgba(160,205,165,.75)';
-    ctx.shadowBlur = 8;
+    ctx.shadowColor = 'rgba(210,235,210,.9)';
+    ctx.shadowBlur = 3;
     for (const cfg of [state.time, state.odo]) {
       ctx.save();
       ctx.translate(cfg.x, cfg.y);
       ctx.scale(cfg.scale, 1);
       ctx.font = `bold ${cfg.size}px 'DSEG7', monospace`;
+      ctx.fillText(cfg.text, 0, 0);
+      ctx.shadowColor = 'rgba(160,205,165,.75)';
+      ctx.shadowBlur = 8;
       ctx.fillText(cfg.text, 0, 0);
       ctx.restore();
     }
