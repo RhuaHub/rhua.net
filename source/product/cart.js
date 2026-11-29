@@ -261,6 +261,37 @@
     }
   }
 
+  // 购物车内容变化：通知后端把已提交的旧订单标记作废，再重置本地订单号
+  // 后端会拒绝已付款登记/已完结的订单，前端忽略结果即可（旧单仍可用「查订单状态」查到）
+  function invalidateOrder() {
+    if (submitted && orderNo && ship.phone) {
+      var no = orderNo;
+      var ph = ship.phone;
+      fetch('/api/order/void', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderNo: no, phone: ph }),
+        keepalive: true
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res && res.ok === false && res.status) {
+          msg('旧单未作废：' + (res.error || '') + '（订单号 ' + no + '）');
+        }
+      }).catch(function () {});
+    }
+    orderNo = '';
+    submitted = false;
+  }
+
+  // 统一处理购物车编辑：作废旧单 -> 改数量 -> 保存 -> 重绘（保留打开的面板）
+  function editCart(mutate) {
+    var had = !!(submitted && orderNo);
+    invalidateOrder();
+    mutate();
+    save(KEY, cart);
+    rerender();
+    if (had) msg('购物车已修改，旧订单已作废，请重新提交订单');
+  }
+
   function submitOrder(btn) {
     syncShip();
     if (!ship.name || !ship.phone || !ship.addr) {
@@ -337,7 +368,8 @@
     '已付款': '卖家已确认收款 · 待发货',
     '已发货': '已发货',
     '已完成': '已完成',
-    '已取消': '已取消'
+    '已取消': '已取消',
+    '已作废': '已作废 · 订单已更新，请勿按此单付款'
   };
   function queryOrder(btn) {
     var no = (document.getElementById('np-q-order') || {}).value;
@@ -425,26 +457,30 @@
     var t = e.target;
     var add = t.getAttribute('data-add');
     if (add) {
-      cart[add] = (cart[add] || 0) + 1;
-      save(KEY, cart); render(); open('cart'); return;
+      editCart(function () { cart[add] = (cart[add] || 0) + 1; });
+      open('cart'); return;
     }
     var minus = t.getAttribute('data-minus');
     if (minus) {
-      cart[minus] = (cart[minus] || 0) - 1;
-      if (cart[minus] <= 0) delete cart[minus];
-      orderNo = ''; submitted = false; save(KEY, cart); rerender(); return;
+      editCart(function () {
+        cart[minus] = (cart[minus] || 0) - 1;
+        if (cart[minus] <= 0) delete cart[minus];
+      });
+      return;
     }
     var plus = t.getAttribute('data-plus');
     if (plus) {
-      cart[plus] = (cart[plus] || 0) + 1;
-      orderNo = ''; submitted = false; save(KEY, cart); rerender(); return;
+      editCart(function () { cart[plus] = (cart[plus] || 0) + 1; });
+      return;
     }
     var del = t.getAttribute('data-del');
     if (del) {
-      delete cart[del]; orderNo = ''; submitted = false; save(KEY, cart); rerender(); return;
+      editCart(function () { delete cart[del]; });
+      return;
     }
     if (t.getAttribute('data-clear')) {
-      cart = {}; orderNo = ''; submitted = false; save(KEY, cart); rerender(); return;
+      editCart(function () { cart = {}; });
+      return;
     }
     var op = t.getAttribute('data-open');
     if (op) { open(op); return; }
