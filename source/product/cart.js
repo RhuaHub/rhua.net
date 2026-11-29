@@ -262,7 +262,7 @@
   }
 
   // 购物车内容变化：通知后端把已提交的旧订单标记作废，再重置本地订单号
-  // 后端会拒绝已付款登记/已完结的订单，前端忽略结果即可（旧单仍可用「查订单状态」查到）
+  // 提示以后端回执为准：Worker 未部署/网络异常时只提示重新提交，不谎称已作废
   function invalidateOrder() {
     if (submitted && orderNo && ship.phone) {
       var no = orderNo;
@@ -273,10 +273,14 @@
         body: JSON.stringify({ orderNo: no, phone: ph }),
         keepalive: true
       }).then(function (r) { return r.json(); }).then(function (res) {
-        if (res && res.ok === false && res.status) {
+        if (res && res.ok === true) {
+          msg('旧订单 ' + no + ' 已作废，请重新提交新订单');
+        } else if (res && res.ok === false && res.status) {
           msg('旧单未作废：' + (res.error || '') + '（订单号 ' + no + '）');
+        } else {
+          msg('购物车已修改，请重新提交新订单');
         }
-      }).catch(function () {});
+      }).catch(function () { msg('购物车已修改，请重新提交新订单'); });
     }
     orderNo = '';
     submitted = false;
@@ -284,12 +288,10 @@
 
   // 统一处理购物车编辑：作废旧单 -> 改数量 -> 保存 -> 重绘（保留打开的面板）
   function editCart(mutate) {
-    var had = !!(submitted && orderNo);
     invalidateOrder();
     mutate();
     save(KEY, cart);
     rerender();
-    if (had) msg('购物车已修改，旧订单已作废，请重新提交订单');
   }
 
   function submitOrder(btn) {
