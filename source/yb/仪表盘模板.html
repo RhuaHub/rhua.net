@@ -32,7 +32,7 @@
   .row { display: flex; gap: 8px; align-items: center; }
   input[type="text"] {
     background: #16181b; border: 1px solid #3a4046; border-radius: 6px;
-    color: #dff3e3; font-family: 'DSEG7', monospace; font-size: 18px;
+    color: #fff6d8; font-family: 'DSEG7', monospace; font-size: 18px;
     padding: 6px 10px; letter-spacing: 2px; width: 130px;
   }
   input[type="range"] { width: 110px; }
@@ -51,12 +51,12 @@
     position: absolute;
     font-family: 'DSEG7', monospace;
     font-weight: bold;
-    color: #eef5e8;
+    color: #fffbe9;
     letter-spacing: 2px;
     text-shadow:
-      0 0 3px rgba(210,235,210,.9),
-      0 0 8px rgba(160,205,165,.75),
-      0 0 18px rgba(110,160,120,.5);
+      0 0 3px rgba(255,250,220,.85),
+      0 0 8px rgba(238,212,162,.7),
+      0 0 18px rgba(208,178,122,.45);
     white-space: nowrap;
     line-height: 1;
     transform-origin: left top;
@@ -236,21 +236,23 @@
       ]);
       ctx.drawImage(img, 0, 0, W, H);
 
-      // 双层发光，贴近预览的 text-shadow 效果
+      // 三层暖光，贴近实车 LCD 的暖黄辉光
       ctx.textBaseline = 'top';
-      ctx.fillStyle = '#eef5e8';
-      ctx.shadowColor = 'rgba(210,235,210,.9)';
-      ctx.shadowBlur = 3;
-      for (const cfg of [state.time, state.odo]) {
+      ctx.fillStyle = '#fffbe9';
+      const drawText = (cfg, shadowColor, blur) => {
         ctx.save();
         ctx.translate(cfg.x, cfg.y);
         ctx.scale(cfg.scale, 1);
         ctx.font = `bold ${cfg.size}px 'DSEG7', monospace`;
-        ctx.fillText(cfg.text, 0, 0);
-        ctx.shadowColor = 'rgba(160,205,165,.75)';
-        ctx.shadowBlur = 8;
+        ctx.shadowColor = shadowColor;
+        ctx.shadowBlur = blur;
         ctx.fillText(cfg.text, 0, 0);
         ctx.restore();
+      };
+      for (const cfg of [state.time, state.odo]) {
+        drawText(cfg, 'rgba(255,250,220,.85)', 3);
+        drawText(cfg, 'rgba(238,212,162,.7)', 8);
+        drawText(cfg, 'rgba(208,178,122,.45)', 16);
       }
 
       const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
