@@ -150,6 +150,7 @@
           '<button class="np-x np-modal-x" data-close="1">×</button>' +
           '<h3>微信支付</h3>' +
           '<div class="np-pay-amount">' + yuan(totalPrice()) + '</div>' +
+          '<button class="np-back-cart" data-open="cart">← 返回修改购物车</button>' +
           '<div class="np-form-title">收货信息</div>' +
           '<div class="np-form">' +
             '<input id="np-name" type="text" maxlength="30" placeholder="收货人姓名" value="' + esc(ship.name) + '">' +
@@ -192,6 +193,23 @@
           '<div class="np-query-result" id="np-query-result"></div>' +
         '</div>' +
       '</div>';
+  }
+
+  // 重建整块 DOM 时保留当前打开的面板，避免编辑购物车后抽屉/弹窗被意外关掉
+  function rerender() {
+    var ids = ['np-mask', 'np-drawer', 'np-modal', 'np-query-modal'];
+    var state = {};
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      state[id] = !!(el && el.classList.contains('on'));
+    });
+    render();
+    ids.forEach(function (id) {
+      if (state[id]) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('on');
+      }
+    });
   }
 
   function msg(text) {
@@ -368,8 +386,14 @@
   }
 
   function open(which) {
-    document.getElementById('np-mask').classList.add('on');
-    if (which === 'cart') document.getElementById('np-drawer').classList.add('on');
+    var mask = document.getElementById('np-mask');
+    var drawer = document.getElementById('np-drawer');
+    var modal = document.getElementById('np-modal');
+    var query = document.getElementById('np-query-modal');
+    if (mask) mask.classList.add('on');
+    if (drawer) drawer.classList.toggle('on', which === 'cart');
+    if (modal) modal.classList.remove('on');
+    if (query) query.classList.remove('on');
     if (which === 'pay') {
       if (!orderNo) { orderNo = 'NS' + Date.now().toString().slice(-8) + Math.floor(Math.random() * 900 + 100); submitted = false; }
       var noEl = document.getElementById('np-order-no');
@@ -378,12 +402,12 @@
       if (pb) pb.disabled = !submitted;
       var payBtn = document.getElementById('np-pay-now');
       if (payBtn) payBtn.disabled = !submitted;
-      document.getElementById('np-modal').classList.add('on');
+      if (modal) modal.classList.add('on');
     }
     if (which === 'query') {
       var el = document.getElementById('np-query-result');
       if (el) el.innerHTML = '';
-      document.getElementById('np-query-modal').classList.add('on');
+      if (query) query.classList.add('on');
     }
   }
   function closeAll() {
@@ -408,19 +432,19 @@
     if (minus) {
       cart[minus] = (cart[minus] || 0) - 1;
       if (cart[minus] <= 0) delete cart[minus];
-      orderNo = ''; submitted = false; save(KEY, cart); render(); return;
+      orderNo = ''; submitted = false; save(KEY, cart); rerender(); return;
     }
     var plus = t.getAttribute('data-plus');
     if (plus) {
       cart[plus] = (cart[plus] || 0) + 1;
-      orderNo = ''; submitted = false; save(KEY, cart); render(); return;
+      orderNo = ''; submitted = false; save(KEY, cart); rerender(); return;
     }
     var del = t.getAttribute('data-del');
     if (del) {
-      delete cart[del]; orderNo = ''; submitted = false; save(KEY, cart); render(); return;
+      delete cart[del]; orderNo = ''; submitted = false; save(KEY, cart); rerender(); return;
     }
     if (t.getAttribute('data-clear')) {
-      cart = {}; orderNo = ''; submitted = false; save(KEY, cart); render(); return;
+      cart = {}; orderNo = ''; submitted = false; save(KEY, cart); rerender(); return;
     }
     var op = t.getAttribute('data-open');
     if (op) { open(op); return; }
