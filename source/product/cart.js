@@ -422,7 +422,7 @@
     var shop = res.shop || {};
     h += '<div class="np-q-block"><div class="np-q-block-t">退货 / 售后</div>';
     if (ri) {
-      h += '<div class="np-q-badge">' + esc(RETURN_STATUS_TEXT[ri.status] || ri.status) + '</div>' +
+      h += (ri.status ? '<div class="np-q-badge">' + esc(RETURN_STATUS_TEXT[ri.status] || ri.status) + '</div>' : '') +
         qrow('退货原因', ri.reason) +
         qrow('申请时间', ri.applyAt) +
         qrow('寄回物流', (ri.returnCompany || '') + (ri.returnNo ? ' ' + ri.returnNo : '')) +
