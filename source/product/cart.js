@@ -374,8 +374,108 @@
     '已发货': '已发货',
     '已完成': '已完成',
     '已取消': '已取消',
-    '已作废': '已作废 · 订单已更新，请勿按此单付款'
+    '已作废': '已作废 · 订单已更新，请勿按此单付款',
+    '退货中': '退货处理中 · 请留意卖家通知',
+    '已退款': '已退款 · 售后完成'
   };
+  var RETURN_STATUS_TEXT = {
+    '申请中': '退货申请中 · 等待卖家确认',
+    '待寄回': '请按卖家提供的地址寄回商品',
+    '已寄回': '商品已寄回 · 等待卖家验收',
+    '已退款': '退款已完成',
+    '已拒绝': '退货申请未通过 · 详见卖家说明'
+  };
+
+  function qrow(label, value, copyable) {
+    if (!value) return '';
+    var v = esc(value);
+    return '<div class="np-q-row"><span>' + esc(label) + '</span>' +
+      (copyable
+        ? '<code>' + v + '</code><button class="np-q-copy" data-copytext="' + v + '">复制</button>'
+        : '<b>' + v + '</b>') +
+      '</div>';
+  }
+
+  // 查询结果卡片：状态 + 明细 + 发货详情 + 退货/售后详情 + 申请入口
+  function buildQueryHTML(res) {
+    var lines = (res.items || []).map(function (it) {
+      return '<div class="np-q-line">' + esc(it.config_name) + ' ×' + it.qty + ' · ' + yuan(it.amount) + '</div>';
+    }).join('');
+    var h = '<div class="np-q-card">' +
+      '<div class="np-q-status">' + esc(STATUS_TEXT[res.status] || res.status) + '</div>' +
+      '<div class="np-q-no">订单号 ' + esc(res.orderNo) + '</div>' +
+      lines +
+      '<div class="np-q-total">合计 ' + yuan(res.amount) + ' · 下单 ' + esc(res.createdAt || '') + '</div>' +
+      (res.paidAt ? '<div class="np-q-paid">付款登记 ' + esc(res.paidAt) + '</div>' : '');
+
+    var s = res.shipping;
+    if (s) {
+      h += '<div class="np-q-block"><div class="np-q-block-t">发货详情</div>' +
+        qrow('物流公司', s.company) +
+        qrow('运单号', s.trackingNo, true) +
+        qrow('发货时间', s.shippedAt) +
+        qrow('随货说明', s.note) +
+        '</div>';
+    }
+
+    var ri = res.returnInfo;
+    var shop = res.shop || {};
+    h += '<div class="np-q-block"><div class="np-q-block-t">退货 / 售后</div>';
+    if (ri) {
+      h += '<div class="np-q-badge">' + esc(RETURN_STATUS_TEXT[ri.status] || ri.status) + '</div>' +
+        qrow('退货原因', ri.reason) +
+        qrow('申请时间', ri.applyAt) +
+        qrow('寄回物流', (ri.returnCompany || '') + (ri.returnNo ? ' ' + ri.returnNo : '')) +
+        qrow('卖家说明', ri.note) +
+        qrow('退款金额', ri.refundAmount != null ? yuan(ri.refundAmount) : '') +
+        qrow('退款时间', ri.refundAt);
+    }
+    h += '<div class="np-q-tip">售后联系：' + esc(shop.returnContact || 'admin@rhua.net') + '<br>' +
+      '退货地址：' + esc(shop.returnAddress || '请先联系卖家确认，勿直接寄回') + '</div>';
+    if (shop.returnPolicy) h += '<div class="np-q-tip">' + esc(shop.returnPolicy) + '</div>';
+    if (res.canRequestReturn) {
+      h += '<button class="np-return-open" data-return-open="1">需要退货？填写申请</button>' +
+        '<div class="np-return-form" id="np-return-form" hidden>' +
+          '<textarea id="np-return-reason" maxlength="300" placeholder="请填写退货原因（如：配置买错、收到有瑕疵）"></textarea>' +
+          '<button class="np-return-submit" data-return-submit="1">提交退货申请</button>' +
+        '</div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  // 买家提交退货申请：成功后自动重新查询，刷新卡片
+  function submitReturnRequest(btn) {
+    var ta = document.getElementById('np-return-reason');
+    var reason = ta ? String(ta.value || '').trim() : '';
+    if (!reason) { qmsg('请填写退货原因'); return; }
+    var no = String((document.getElementById('np-q-order') || {}).value || '').trim();
+    var phone = String((document.getElementById('np-q-phone') || {}).value || '').trim();
+    if (!no || !phone) { qmsg('请填写订单号和手机号'); return; }
+    var old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '提交中...';
+    fetch('/api/order/return/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderNo: no, phone: phone, reason: reason })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      btn.disabled = false;
+      btn.textContent = old;
+      if (res.ok) {
+        qmsg(res.duplicate ? '退货申请已提交过，正在刷新' : '退货申请已提交，正在刷新');
+        var qb = document.getElementById('np-query-btn');
+        if (qb) queryOrder(qb);
+      } else {
+        qmsg('申请失败：' + (res.error || '未知错误'));
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = old;
+      qmsg('网络异常，申请失败');
+    });
+  }
+
   function queryOrder(btn) {
     var no = (document.getElementById('np-q-order') || {}).value;
     var phone = (document.getElementById('np-q-phone') || {}).value;
@@ -394,17 +494,7 @@
         var el = document.getElementById('np-query-result');
         if (!el) return;
         if (!res.ok) { qmsg(res.error || '查询失败'); return; }
-        var lines = (res.items || []).map(function (it) {
-          return '<div class="np-q-line">' + esc(it.config_name) + ' ×' + it.qty + ' · ' + yuan(it.amount) + '</div>';
-        }).join('');
-        el.innerHTML =
-          '<div class="np-q-card">' +
-            '<div class="np-q-status">' + esc(STATUS_TEXT[res.status] || res.status) + '</div>' +
-            '<div class="np-q-no">订单号 ' + esc(res.orderNo) + '</div>' +
-            lines +
-            '<div class="np-q-total">合计 ' + yuan(res.amount) + ' · 下单 ' + esc(res.createdAt || '') + '</div>' +
-            (res.paidAt ? '<div class="np-q-paid">付款登记 ' + esc(res.paidAt) + '</div>' : '') +
-          '</div>';
+        el.innerHTML = buildQueryHTML(res);
       }).catch(function () {
         btn.disabled = false;
         btn.textContent = oldText;
@@ -494,6 +584,20 @@
     if (t.getAttribute('data-close')) { closeAll(); return; }
     if (t.getAttribute('data-copy')) {
       copy(document.getElementById('np-order-no').textContent, t); return;
+    }
+    if (t.getAttribute('data-copytext')) {
+      copy(t.getAttribute('data-copytext'), t); return;
+    }
+    if (t.getAttribute('data-return-open')) {
+      var rf = document.getElementById('np-return-form');
+      if (rf) {
+        rf.hidden = !rf.hidden;
+        if (!rf.hidden) { var rta = document.getElementById('np-return-reason'); if (rta) rta.focus(); }
+      }
+      return;
+    }
+    if (t.getAttribute('data-return-submit')) {
+      submitReturnRequest(t); return;
     }
     if (t.getAttribute('data-copynote')) {
       copy(payNote(), t, function () { msg('付款备注已复制，转账时粘贴到备注栏'); }); return;
