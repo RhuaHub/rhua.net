@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>仪表盘时间 / 里程模板</title>
+<style>
+  @font-face {
+    font-family: 'DSEG7';
+    src: url('fonts/DSEG7Classic-Regular.woff2') format('woff2');
+    font-weight: normal;
+  }
+  @font-face {
+    font-family: 'DSEG7';
+    src: url('fonts/DSEG7Classic-Bold.woff2') format('woff2');
+    font-weight: bold;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #1c1f22; color: #e8ecef;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 16px;
+  }
+  h1 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+  .panel {
+    width: 100%; max-width: 1773px; background: #26292d; border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
+    gap: 18px; align-items: center;
+  }
+  .group { display: flex; flex-direction: column; gap: 6px; }
+  .group label { font-size: 12px; color: #9aa4ab; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  input[type="text"] {
+    background: #16181b; border: 1px solid #3a4046; border-radius: 6px;
+    color: #dff3e3; font-family: 'DSEG7', monospace; font-size: 18px;
+    padding: 6px 10px; letter-spacing: 2px; width: 130px;
+  }
+  input[type="range"] { width: 110px; }
+  button {
+    background: #2f6f4f; color: #fff; border: none; border-radius: 6px;
+    padding: 9px 18px; font-size: 14px; cursor: pointer;
+  }
+  button:hover { background: #38865f; }
+  .stage-wrap { position: relative; }
+  #stage {
+    position: relative; transform-origin: top left;
+    width: 1773px; height: 1330px;
+  }
+  #base { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .digit-layer {
+    position: absolute;
+    font-family: 'DSEG7', monospace;
+    font-weight: bold;
+    color: #eef5e8;
+    letter-spacing: 2px;
+    text-shadow:
+      0 0 3px rgba(210,235,210,.9),
+      0 0 8px rgba(160,205,165,.75),
+      0 0 18px rgba(110,160,120,.5);
+    white-space: nowrap;
+    line-height: 1;
+    transform-origin: left top;
+  }
+  .hint { font-size: 12px; color: #7d878d; }
+</style>
+</head>
+<body>
+  <h1>仪表盘模板 —— 时间、里程为两个独立图层，直接改数字即可</h1>
+
+  <div class="panel">
+    <div class="group">
+      <label>时间（左侧图层）</label>
+      <div class="row">
+        <input id="timeInput" type="text" value="16:36" maxlength="5" spellcheck="false">
+      </div>
+      <div class="row hint">
+        字号 <input id="timeSize" type="range" min="30" max="90" value="46">
+        横移 <input id="timeX" type="range" min="700" max="950" value="732">
+        纵移 <input id="timeY" type="range" min="960" max="1100" value="1023">
+      </div>
+    </div>
+
+    <div class="group">
+      <label>里程（右侧图层，单位 km）</label>
+      <div class="row">
+        <input id="odoInput" type="text" value="74237" maxlength="6" spellcheck="false">
+      </div>
+      <div class="row hint">
+        字号 <input id="odoSize" type="range" min="30" max="90" value="46">
+        横移 <input id="odoX" type="range" min="880" max="1150" value="950">
+        纵移 <input id="odoY" type="range" min="960" max="1100" value="1023">
+      </div>
+    </div>
+
+    <div class="group">
+      <label>&nbsp;</label>
+      <button id="exportBtn">导出 PNG</button>
+      <span class="hint">导出为原始分辨率图片</span>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <div id="stage">
+      <img id="base" src="dashboard_base.png" alt="底图">
+      <div id="layerTime" class="digit-layer"></div>
+      <div id="layerOdo" class="digit-layer"></div>
+    </div>
+  </div>
+
+<script>
+  const W = 1773, H = 1330;
+  const $ = id => document.getElementById(id);
+
+  const state = {
+    time: { text: '16:36', size: 46, x: 732, y: 1023, scale: 0.79 },
+    odo:  { text: '74237', size: 46, x: 950, y: 1023, scale: 0.79 }
+  };
+
+  function applyLayer(layer, cfg) {
+    layer.textContent = cfg.text;
+    layer.style.left = cfg.x + 'px';
+    layer.style.top = cfg.y + 'px';
+    layer.style.fontSize = cfg.size + 'px';
+    layer.style.transform = `scaleX(${cfg.scale})`;
+  }
+
+  function render() {
+    applyLayer($('layerTime'), state.time);
+    applyLayer($('layerOdo'), state.odo);
+  }
+
+  // 时间输入
+  $('timeInput').addEventListener('input', e => { state.time.text = e.target.value; render(); });
+  $('odoInput').addEventListener('input', e => { state.odo.text = e.target.value; render(); });
+
+  function bindRange(inputId, key, prop, cfg) {
+    $(inputId).addEventListener('input', e => {
+      cfg[prop] = Number(e.target.value); render();
+    });
+  }
+  bindRange('timeSize', 'time', 'size', state.time);
+  bindRange('timeX', 'time', 'x', state.time);
+  bindRange('timeY', 'time', 'y', state.time);
+  bindRange('odoSize', 'odo', 'size', state.odo);
+  bindRange('odoX', 'odo', 'x', state.odo);
+  bindRange('odoY', 'odo', 'y', state.odo);
+
+  // 预览缩放，适配窗口
+  function fit() {
+    const wrap = document.querySelector('.stage-wrap');
+    const scale = Math.min((window.innerWidth - 32) / W, (window.innerHeight - 200) / H, 1);
+    $('stage').style.transform = `scale(${scale})`;
+    wrap.style.width = W * scale + 'px';
+    wrap.style.height = H * scale + 'px';
+  }
+  window.addEventListener('resize', fit);
+
+  // 导出 PNG（原始分辨率）
+  $('exportBtn').addEventListener('click', async () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    img.src = 'dashboard_base.png';
+    await img.decode();
+    ctx.drawImage(img, 0, 0, W, H);
+
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#eef5e8';
+    ctx.shadowColor = 'rgba(160,205,165,.75)';
+    ctx.shadowBlur = 8;
+    for (const cfg of [state.time, state.odo]) {
+      ctx.save();
+      ctx.translate(cfg.x, cfg.y);
+      ctx.scale(cfg.scale, 1);
+      ctx.font = `bold ${cfg.size}px 'DSEG7', monospace`;
+      ctx.fillText(cfg.text, 0, 0);
+      ctx.restore();
+    }
+
+    const a = document.createElement('a');
+    a.download = '仪表盘_已填数字.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  render();
+  fit();
+</script>
+</body>
+</html>
