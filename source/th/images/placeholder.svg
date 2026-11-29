@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#f2f3f5"/>
+  <g fill="none" stroke="#c8ced4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M52 76 L92 44 L148 44 L188 76 L188 184 Q188 196 176 196 L64 196 Q52 196 52 184 Z"/>
+    <path d="M52 76 L92 76 L92 96 Q92 108 104 108 L136 108 Q148 108 148 96 L148 76 L188 76"/>
+    <path d="M104 140 L136 140" stroke-width="8"/>
+  </g>
+  <text x="120" y="228" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#b6bcc3">商品图</text>
+</svg>

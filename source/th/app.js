@@ -47,7 +47,13 @@ $('save').onclick=async()=>{
  const frame=$('preview'); await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('preview timeout')),10000);frame.onload=()=>{clearTimeout(timeout);frame.onload=null;resolve();};render();});
  const doc=frame.contentDocument;await doc.fonts.ready;await Promise.all([...doc.images].map(im=>im.complete?Promise.resolve():new Promise(resolve=>{im.onload=im.onerror=resolve;setTimeout(resolve,3000);})));
  const canvas=await html2canvas(doc.body,{scale:2,width:375,windowWidth:375,windowHeight:812,height:Math.max(812,doc.documentElement.scrollHeight,doc.body.scrollHeight),backgroundColor:'#ffffff',useCORS:true,logging:false});
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG export failed');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`截图管家-${templates.find(t=>t.key===selected).label}-${Date.now()}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);saveHistory();toast('图片已生成，请查看浏览器下载');
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG export failed');
+ const name=`截图管家-${templates.find(t=>t.key===selected).label}-${Date.now()}.png`;
+ // iOS Safari 不支持 a.download，优先走 Web Share（分享面板可「存储到照片」），失败降级下载
+ let done=false;
+ try{const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});done=true;toast('图片已生成');}}catch(e){if(e&&e.name==='AbortError')return;}
+ if(!done){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('图片已生成，请查看浏览器下载');}
+ saveHistory();
  }catch(error){console.error(error);toast('图片生成失败，请刷新页面后重试');}finally{button.disabled=false;button.textContent='免费生成并下载截图';}
 };
 fetch('templates.json').then(r=>{if(!r.ok)throw Error('template load');return r.json();}).then(data=>{templates=data;initPlatforms();renderHistory();$('save').disabled=false;$('save').textContent='解析地址';}).catch(()=>{$('save').textContent='模板加载失败，请刷新';toast('模板加载失败，请刷新重试');});
