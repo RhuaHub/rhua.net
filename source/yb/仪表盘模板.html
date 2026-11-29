@@ -62,6 +62,21 @@
     transform-origin: left top;
   }
   .hint { font-size: 12px; color: #7d878d; }
+  .stage-wrap { overflow: hidden; border-radius: 8px; }
+
+  /* 移动端适配 */
+  @media (max-width: 720px) {
+    body { padding: 12px; }
+    h1 { font-size: 14px; text-align: center; }
+    .panel { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 14px; }
+    .group { width: 100%; }
+    .row { flex-wrap: wrap; }
+    input[type="text"] { width: 100%; max-width: 200px; }
+    input[type="range"] { width: 100%; max-width: 180px; flex: 1; }
+    .hint { width: 100%; }
+    button { padding: 10px 16px; flex: 1; min-height: 44px; }
+    .stage-wrap { max-width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -185,50 +200,87 @@
     render();
   });
 
-  // 预览缩放，适配窗口
+  // 预览缩放，适配窗口（移动端以宽度为准）
   function fit() {
     const wrap = document.querySelector('.stage-wrap');
-    const scale = Math.min((window.innerWidth - 32) / W, (window.innerHeight - 200) / H, 1);
+    const isMobile = window.innerWidth <= 720;
+    const vBudget = isMobile ? 90 : 200;
+    const scale = Math.max(
+      Math.min((window.innerWidth - 24) / W, (window.innerHeight - vBudget) / H, 1),
+      0.05
+    );
     $('stage').style.transform = `scale(${scale})`;
     wrap.style.width = W * scale + 'px';
     wrap.style.height = H * scale + 'px';
   }
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 100));
 
-  // 导出 PNG（原始分辨率）
+  // 导出 PNG（原始分辨率），兼容移动端
   $('exportBtn').addEventListener('click', async () => {
-    // 确保字体已加载，避免 canvas 回退到 monospace
-    try { await document.fonts.load(`bold 46px 'DSEG7'`); } catch {}
+    const btn = $('exportBtn');
+    btn.disabled = true;
+    btn.textContent = '生成中…';
+    try {
+      // 确保字体已加载，避免 canvas 回退到 monospace
+      try { await document.fonts.load(`bold 46px 'DSEG7'`); } catch {}
 
-    const canvas = document.createElement('canvas');
-    canvas.width = W; canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    img.src = 'dashboard_base.png';
-    await img.decode();
-    ctx.drawImage(img, 0, 0, W, H);
+      const canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.src = 'dashboard_base.png';
+      await Promise.race([
+        img.decode(),
+        new Promise((res, rej) => { img.onload = res; img.onerror = rej; })
+      ]);
+      ctx.drawImage(img, 0, 0, W, H);
 
-    // 双层发光，贴近预览的 text-shadow 效果
-    ctx.textBaseline = 'top';
-    ctx.fillStyle = '#eef5e8';
-    ctx.shadowColor = 'rgba(210,235,210,.9)';
-    ctx.shadowBlur = 3;
-    for (const cfg of [state.time, state.odo]) {
-      ctx.save();
-      ctx.translate(cfg.x, cfg.y);
-      ctx.scale(cfg.scale, 1);
-      ctx.font = `bold ${cfg.size}px 'DSEG7', monospace`;
-      ctx.fillText(cfg.text, 0, 0);
-      ctx.shadowColor = 'rgba(160,205,165,.75)';
-      ctx.shadowBlur = 8;
-      ctx.fillText(cfg.text, 0, 0);
-      ctx.restore();
+      // 双层发光，贴近预览的 text-shadow 效果
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#eef5e8';
+      ctx.shadowColor = 'rgba(210,235,210,.9)';
+      ctx.shadowBlur = 3;
+      for (const cfg of [state.time, state.odo]) {
+        ctx.save();
+        ctx.translate(cfg.x, cfg.y);
+        ctx.scale(cfg.scale, 1);
+        ctx.font = `bold ${cfg.size}px 'DSEG7', monospace`;
+        ctx.fillText(cfg.text, 0, 0);
+        ctx.shadowColor = 'rgba(160,205,165,.75)';
+        ctx.shadowBlur = 8;
+        ctx.fillText(cfg.text, 0, 0);
+        ctx.restore();
+      }
+
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('toBlob failed');
+      const fname = `仪表盘_${state.time.text.replace(':', '')}_${state.odo.text}.png`;
+
+      // 移动端优先：Web Share 可唤起「存储图像」（iOS）/「下载」（Android）
+      const file = new File([blob], fname, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: '仪表盘' });
+        return;
+      }
+
+      // 桌面 / 老安卓：download 下载
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (err) {
+      // 用户取消分享不算失败
+      if (err && err.name === 'AbortError') return;
+      alert('导出失败：' + (err && err.message ? err.message : err));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '导出 PNG';
     }
-
-    const a = document.createElement('a');
-    a.download = '仪表盘_已填数字.png';
-    a.href = canvas.toDataURL('image/png');
-    a.click();
   });
 
   render();
