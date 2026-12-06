@@ -808,7 +808,7 @@ theme_color:
   blockquote_padding_color: "#B08D57"    # 引用块左边线
   blockquote_background_color: "#B08D57" # 引用块底色（主题自动取 10% 透明）
   scrollbar_color: "#C9A961"             # 滚动条：沙金
-  meta_theme_color_light: "ffffff"
+  meta_theme_color_light: "#ffffff"
   meta_theme_color_dark: "#0d0d0d"
 
 # The user interface setting of category and tag page
