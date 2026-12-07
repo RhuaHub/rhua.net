@@ -1,12 +1,12 @@
 ---
 title: 产品
 date: 2026-11-28 20:40:00
-updated: 2026-11-30 08:20:00
-description: 自营产品暂时下线，ICP 备案完成后恢复。
+updated: 2026-11-28 21:05:00
+description: N100 迷你主机销售页，8 档配置可选，微信支付。
+cover: /img/product/n100-mini-pc.jpg
+keywords: N100迷你主机,准系统,NAS软路由,PVE
 ---
 
-> **自营产品暂时下线**，待 ICP 备案完成后恢复。
->
-> 期间站内只保留 NAS 折腾笔记；硬件选型问题可以[邮件联系站长](/about/)。
-
-此前已提交的订单与售后照常处理，可直接发信至 **admin@rhua.net**。
+<link rel="stylesheet" href="/product/cart.css">
+<div id="n100-shop"></div>
+<script src="/product/cart.js"></script>
