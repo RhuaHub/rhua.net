@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for post in posts %}
+  <url>
+    <loc>{{ post.permalink | uriencode }}</loc>
+    {% if post.updated %}
+    <lastmod>{{ post.updated | formatDate }}</lastmod>
+    {% elif post.date %}
+    <lastmod>{{ post.date | formatDate }}</lastmod>
+    {% endif %}
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  {% endfor %}
+
+  <url>
+    <loc>{{ config.url | uriencode }}</loc>
+    <lastmod>{{ sNow | formatDate }}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  {% for tag in tags %}
+  <url>
+    <loc>{{ tag.permalink | uriencode }}</loc>
+    {# 聚合页的 lastmod 取该标签下最新文章的日期，避免每次构建都被刷成当天 #}
+    {% set tposts = tag.posts.toArray() | sort(attribute="date") %}
+    {% if tposts.length %}
+    <lastmod>{{ tposts[tposts.length - 1].date | formatDate }}</lastmod>
+    {% else %}
+    <lastmod>{{ sNow | formatDate }}</lastmod>
+    {% endif %}
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  {% endfor %}
+
+  {% for cat in categories %}
+  <url>
+    <loc>{{ cat.permalink | uriencode }}</loc>
+    {% set cposts = cat.posts.toArray() | sort(attribute="date") %}
+    {% if cposts.length %}
+    <lastmod>{{ cposts[cposts.length - 1].date | formatDate }}</lastmod>
+    {% else %}
+    <lastmod>{{ sNow | formatDate }}</lastmod>
+    {% endif %}
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  {% endfor %}
+</urlset>
