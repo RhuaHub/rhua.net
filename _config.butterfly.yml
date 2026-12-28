@@ -20,6 +20,7 @@ nav:
 # 纯文字导航：不挂 Font Awesome 图标，避免模板感
 menu:
   首页: /
+  工具: /tools/
   # 产品: /product/   （ICP 备案前下架，备案后取消本行注释即可恢复）
   标签: /tags/
   关于: /about/
