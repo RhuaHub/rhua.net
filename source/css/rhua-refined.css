@@ -408,6 +408,7 @@ a {
 .article-sort {
   padding: 0 !important;
   margin: 0 !important;
+  border-left: none !important;
 }
 
 .article-sort::before,
@@ -856,31 +857,93 @@ a {
   color: var(--rh-accent);
 }
 
-/* 文末组件：从圆角卡片改成细线框 */
+/* 文末组件：从圆角卡片改成细线框，补齐按钮与二维码布局 */
 
 .rhua-post-cta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 36px 0 8px;
+  padding: 20px 22px;
   border: 1px solid var(--rh-line) !important;
   border-radius: 0 !important;
   background: var(--rh-tint) !important;
-  padding: 20px 22px !important;
 }
 
 .rhua-post-cta-qr {
-  border-radius: 0 !important;
   width: 84px !important;
   height: 84px !important;
+  flex: none;
+  border: 1px solid var(--rh-line);
+  border-radius: 0 !important;
+}
+
+.rhua-post-cta-body {
+  flex: 1;
+  min-width: 0;
 }
 
 .rhua-post-cta-title {
   font-family: var(--rh-serif);
   font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.rhua-post-cta-desc {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--rh-ink-soft);
+}
+
+.rhua-post-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .rhua-post-cta-btn,
 .rhua-post-cta-link {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--rh-line-strong);
   border-radius: 0 !important;
+  color: var(--rh-ink-soft) !important;
   font-size: 12.5px;
   letter-spacing: .06em;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.rhua-post-cta-btn:hover,
+.rhua-post-cta-link:hover {
+  border-color: var(--rh-accent);
+  color: var(--rh-accent) !important;
+}
+
+.rhua-post-cta-btn,
+.rhua-post-cta-link.is-primary {
+  background: var(--rh-accent);
+  border-color: var(--rh-accent);
+  color: #ffffff !important;
+}
+
+.rhua-post-cta-btn:hover,
+.rhua-post-cta-link.is-primary:hover {
+  background: var(--rh-accent-hover);
+  border-color: var(--rh-accent-hover);
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  .rhua-post-cta {
+    flex-direction: column;
+    text-align: center;
+  }
+  .rhua-post-cta-links {
+    justify-content: center;
+  }
 }
 
 .post-copyright {
