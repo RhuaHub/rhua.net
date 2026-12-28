@@ -363,7 +363,7 @@ a {
   font-size: 11.5px;
 }
 
-/* 工具清单：条目细线分隔，元信息行降一级，避免卡片墙 */
+/* 工具清单：条目细线分隔，元信息行降一级，避免卡片墙（2026-12-28 上线） */
 #page #article-container h3 {
   margin: 24px 0 10px;
   padding-top: 20px;
