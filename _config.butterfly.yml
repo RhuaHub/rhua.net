@@ -17,11 +17,12 @@ nav:
   # Whether to fix navigation bar
   fixed: false
 
+# 纯文字导航：不挂 Font Awesome 图标，避免模板感
 menu:
-  首页: / || fas fa-home
-  # 产品: /product/ || fas fa-shopping-bag   （ICP 备案前下架，备案后取消本行注释即可恢复）
-  标签: /tags/ || fas fa-tags
-  关于: /about/ || fas fa-user
+  首页: /
+  # 产品: /product/   （ICP 备案前下架，备案后取消本行注释即可恢复）
+  标签: /tags/
+  关于: /about/
 
 # --------------------------------------
 # Code Blocks Settings
@@ -161,8 +162,8 @@ index_top_img_height: 45vh
 # The subtitle on homepage
 subtitle:
   enable: true
-  # Typewriter Effect
-  effect: true
+  # 打字机效果关闭：banner 已移除，属于死配置；保留 sub 供日后恢复头图时读取
+  effect: false
   # Customize typed.js
   # https://github.com/mattboldt/typed.js/#customization
   typed_option:
@@ -312,12 +313,10 @@ aside:
       icon: fas fa-envelope
       text: 联系我
       link: mailto:admin@rhua.net
+  # 公告卡关闭：与站点副标题、作者卡描述重复，三处喊同一句口号是模板感来源
   card_announcement:
-    enable: true
-    # 首页唯一的「站点介绍」位：去掉头图后 typed 打字机不再渲染（#subtitle 随
-    # top_img 一起消失，上面 subtitle.sub 那组是死配置，恢复 index_img 才生效），
-    # 所以定位语改放这里 + 侧栏作者卡 description。
-    content: 能跑通，才写下来。命令可抄，坑先标出。
+    enable: false
+    content:
   card_recent_post:
     enable: true
     # If set 0 will show all
@@ -341,9 +340,8 @@ aside:
     sort_order:
   card_tags:
     enable: true
-    # If set 0 will show all
     # 只展示高频主标签，长尾标签仍保留在文章页与 sitemap 中，不删不跳。
-    limit: 20
+    limit: 18
     color: false
     custom_colors:
     # Order of tags, random/name/length
@@ -363,15 +361,16 @@ aside:
     limit: 8
     sort_order:
   card_post_series:
-    enable: true
+    enable: false
     # The title shows the series name
     series_title: false
     # Order by title or date
     orderBy: 'date'
     # Sort of order. 1, asc for ascending; -1, desc for descending
     order: -1
+  # 关闭「文章数目 / 访客数 / 总浏览量 / 最后更新时间」：后台统计卡是典型模板味
   card_webinfo:
-    enable: true
+    enable: false
     post_count: true
     last_push_date: true
     sort_order:
@@ -795,19 +794,20 @@ site_verification:
 # 2026-10-04 暖金主题色：呼应站点「華」书法徽章的金 / 米色调，替换主题默认蓝 #425AEF
 theme_color:
   enable: true
-  main: "#B08D57"                        # 主色：古铜金（导航/链接悬停/卡片描边/标签/按钮）
-  paginator: "#C9A961"                   # 分页器：沙金
-  button_hover: "#8C6D3F"                # 按钮悬停：深铜
-  text_selection: "#E5D3A6"              # 文本选中底色：浅金
-  link_color: "#9A7638"                  # 正文链接：深金（保证白底可读，对比度 ~4.0）
-  meta_color: "#8A8175"                  # 文章元信息：暖灰
-  hr_color: "#C9AC7A"                    # 分割线 / hr 图标：沙金
-  code_foreground: "#9A5B2E"             # 行内代码文字：暖褐
-  code_background: "rgba(160, 120, 60, .07)"   # 行内代码底：暖调微染
-  toc_color: "#B08D57"                   # 目录高亮：古铜金
-  blockquote_padding_color: "#B08D57"    # 引用块左边线
-  blockquote_background_color: "#B08D57" # 引用块底色（主题自动取 10% 透明）
-  scrollbar_color: "#C9A961"             # 滚动条：沙金
+  # 2026-12-28 收敛为沉稳的旧铜色，配合纸白底与细线排版
+  main: "#96733d"
+  paginator: "#96733d"
+  button_hover: "#75582b"
+  text_selection: "#E6D9BE"
+  link_color: "#96733d"
+  meta_color: "#948b7e"
+  hr_color: "#d4ccbe"
+  code_foreground: "#8a5a2b"
+  code_background: "rgba(150, 115, 61, .06)"
+  toc_color: "#96733d"
+  blockquote_padding_color: "#96733d"
+  blockquote_background_color: "#96733d"
+  scrollbar_color: "#c9b899"
   meta_theme_color_light: "#ffffff"
   meta_theme_color_dark: "#0d0d0d"
 
@@ -818,15 +818,15 @@ category_ui:
 tag_ui:
 
 # Rounded corners for UI elements
-rounded_corners_ui: true
+rounded_corners_ui: false
 
 # Stretches the lines so that each line has equal width
 text_align_justify: false
 
 # Add a mask to the header and footer
 mask:
-  header: true
-  footer: true
+  header: false
+  footer: false
 
 # Loading Animation
 preloader:
@@ -839,7 +839,7 @@ preloader:
   pace_css_url:
 
 # Page Transition
-enter_transitions: true
+enter_transitions: false
 
 # Default display mode - light (default) / dark
 display_mode: light
@@ -1091,14 +1091,9 @@ css_prefix: true
 # Insert the code to head (before '</head>' tag) and the bottom (before '</body>' tag)
 inject:
   head:
-    # - <link rel="stylesheet" href="/xxx.css">
-    # 导航栏不显示站点名（PC 与移动端统一）；隐藏作者卡里重复的社交图标。
-    # （作者卡的「分类」条目已由 scripts/strip-category-link.js 摘除，无需再 CSS 隐藏）
-    - '<style>.nav-site-title{display:none}.card-info-social-icons{display:none}</style>'
-    # 移动端导航：白底实心、横排菜单单行不换行、深色文字（与 PC 同布局）
-    - '<style>@media (max-width:768px){#nav{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}#nav.hide-menu #toggle-menu{display:none!important}#nav.hide-menu .menus_items{display:inline-block!important}#menus{flex:none;display:flex;justify-content:flex-end;align-items:center}#search-button .site-page span{display:none}.menus_item{display:inline-block}.menus_item .site-page i{display:none}.menus_item .site-page{padding:0 5px;font-size:12.5px;letter-spacing:0}#nav .menus_items{white-space:nowrap}#search-button .site-page{padding:0 4px}}</style>'
-    # 文章末尾引导组件样式（scripts/post-cta.js 注入，配色跟随站点暖金主题）
-    - '<style>.rhua-post-cta{display:flex;gap:18px;align-items:center;margin:36px 0 8px;padding:18px 20px;border:1px solid #e6dfd3;border-radius:10px;background:rgba(176,141,87,.05)}.rhua-post-cta-qr{width:96px;height:96px;border-radius:6px;flex:none}.rhua-post-cta-title{font-weight:600;font-size:16px;margin-bottom:6px}.rhua-post-cta-desc{margin:0 0 12px;font-size:14px;color:#8a8175;line-height:1.7}.rhua-post-cta-btn{display:inline-block;padding:7px 18px;border-radius:20px;background:#B08D57;color:#fff!important;font-size:14px;text-decoration:none}.rhua-post-cta-btn:hover{background:#8C6D3F}.rhua-post-cta-links{display:flex;flex-wrap:wrap;gap:10px}.rhua-post-cta-link{display:inline-block;padding:6px 16px;border-radius:20px;border:1px solid #d9cfba;color:#8a8175!important;font-size:14px;text-decoration:none;line-height:1.6}.rhua-post-cta-link:hover{border-color:#B08D57;color:#8C6D3F!important}.rhua-post-cta-link.is-primary{background:#B08D57;border-color:#B08D57;color:#fff!important}.rhua-post-cta-link.is-primary:hover{background:#8C6D3F;color:#fff!important}@media(max-width:768px){.rhua-post-cta{flex-direction:column;text-align:center}.rhua-post-cta-links{justify-content:center}}</style>'
+    # 2026-12-28 排版收敛：统一由 /css/rhua-refined.css 接管
+    # 移除旧的「隐藏站名 / 圆角胶囊 CTA / 移动端硬编码补丁」等模板化样式
+    - '<link rel="stylesheet" href="/css/rhua-refined.css">'
   bottom:
     # - <script src="xxxx"></script>
 
