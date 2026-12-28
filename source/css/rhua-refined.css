@@ -294,17 +294,17 @@ a {
   max-height: none !important;
 }
 
-/* 分页：方形细边框，去胶囊与渐变 */
+/* ---------- 分页：全站统一方形细边框 ---------- */
 
-#recent-posts .pagination {
+.pagination {
   margin: 36px 0 0;
   justify-content: center;
   gap: 6px;
 }
 
-#recent-posts .pagination .page-number,
-#recent-posts .pagination .extend,
-#recent-posts .pagination .current {
+.pagination .page-number,
+.pagination .extend,
+.pagination .current {
   border: 1px solid var(--rh-line) !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -317,11 +317,180 @@ a {
   margin: 0 2px !important;
 }
 
-#recent-posts .pagination .current,
-#recent-posts .pagination .page-number:hover,
-#recent-posts .pagination .extend:hover {
+.pagination .current,
+.pagination .page-number:hover,
+.pagination .extend:hover {
   border-color: var(--rh-accent) !important;
   color: var(--rh-accent) !important;
+}
+
+/* ---------- 静态页：去白色卡片，与首页同一套纸面 ---------- */
+
+#page,
+#archive,
+#post,
+#error-404-wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 28px 0 0 !important;
+}
+
+#page .page-title,
+#post .post-title,
+#error-404-wrapper h1 {
+  font-family: var(--rh-serif);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  line-height: 1.45;
+  margin: 0 0 22px !important;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rh-line);
+}
+
+#page #article-container p {
+  margin: 0 0 18px;
+}
+
+#page #article-container li {
+  margin-bottom: 8px;
+}
+
+#page #article-container small,
+#page #article-container .-post-copyright {
+  color: var(--rh-muted);
+  font-size: 11.5px;
+}
+
+/* 标签页：取消彩虹彩色胶囊，统一细线文字标签 */
+
+.tag-cloud-list {
+  text-align: left !important;
+  margin-top: 6px !important;
+}
+
+.tag-cloud-list a {
+  display: inline-block;
+  background: transparent !important;
+  border: 1px solid var(--rh-line) !important;
+  border-radius: 0 !important;
+  color: var(--rh-ink-soft) !important;
+  font-family: var(--rh-sans);
+  font-size: 12px !important;
+  padding: 5px 11px !important;
+  margin: 0 8px 8px 0 !important;
+  line-height: 1.6;
+}
+
+.tag-cloud-list a:hover {
+  border-color: var(--rh-accent) !important;
+  color: var(--rh-accent) !important;
+}
+
+/* 归档页：取消金色圆点时间轴，改为与首页一致的细线目录 */
+
+.article-sort-title {
+  font-size: 11px !important;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: var(--rh-muted);
+  margin: 0 !important;
+  padding: 0 0 12px !important;
+  border-bottom: 1px solid var(--rh-line);
+}
+
+.article-sort-title::before,
+.article-sort-title::after {
+  display: none !important;
+}
+
+.article-sort {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.article-sort::before,
+.article-sort-item::before,
+.article-sort-item.year::before {
+  display: none !important;
+}
+
+.article-sort-item.year {
+  font-family: var(--rh-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--rh-ink);
+  padding: 28px 0 12px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--rh-line);
+}
+
+.article-sort-item:not(.year) {
+  display: flex !important;
+  align-items: center;
+  gap: 20px;
+  height: auto !important;
+  padding: 18px 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--rh-line) !important;
+}
+
+.article-sort-item-img {
+  display: block;
+  flex: none;
+  width: 96px;
+  height: 64px;
+  border-radius: 2px !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+.article-sort-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  filter: saturate(.55);
+}
+
+.article-sort-item:hover .article-sort-item-img img {
+  filter: saturate(1);
+}
+
+.article-sort-item-info {
+  flex: 1;
+  min-width: 0;
+  padding: 0 !important;
+}
+
+.article-sort-item-time {
+  font-family: var(--rh-mono);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  color: var(--rh-muted);
+  margin-bottom: 6px;
+}
+
+.article-sort-item-time i {
+  display: none !important;
+}
+
+.article-sort-item-title {
+  font-family: var(--rh-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--rh-ink);
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.article-sort-item-title:hover {
+  color: var(--rh-accent);
 }
 
 /* ---------- 侧栏：从「 widgets 堆叠」收敛为边注 ---------- */
@@ -744,6 +913,25 @@ a {
 .post-meta__tags:hover {
   border-color: var(--rh-accent) !important;
   color: var(--rh-accent) !important;
+}
+
+/* 分享按钮：取消 Social Share 自带的彩色圆形，改为细线方icon */
+
+.social-share .social-share-icon {
+  background: transparent !important;
+  border: 1px solid var(--rh-line) !important;
+  border-radius: 0 !important;
+  color: var(--rh-muted) !important;
+  width: 28px !important;
+  height: 28px !important;
+  line-height: 26px !important;
+  font-size: 12px !important;
+}
+
+.social-share .social-share-icon:hover {
+  border-color: var(--rh-accent) !important;
+  color: var(--rh-accent) !important;
+  background: var(--rh-tint) !important;
 }
 
 .pagination-post .pagination-related,
