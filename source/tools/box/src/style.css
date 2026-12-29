@@ -23,6 +23,7 @@ body{margin:0;font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none;transition:color .18s ease,border-color .18s ease,background-color .18s ease}
 a:hover{color:var(--gold-deep)}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.02em}
+#article-container h1,#article-container h2,#article-container h3{border:0;padding-top:0}
 h1{margin:0;font-size:23px;line-height:1.4}
 h2{font-size:17px;margin:0 0 12px}
 h3{font-size:14px;margin:0 0 10px;color:var(--gold-deep)}
