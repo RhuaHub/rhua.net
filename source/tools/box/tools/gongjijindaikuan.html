@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公积金贷款计算器 - 本地工具箱</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-slug="gongjijindaikuan">
+<div id="app"></div>
+<script>window.TOOL_DATA={"gongjijindaikuan": {"slug": "gongjijindaikuan", "name": "公积金贷款计算器", "desc": "公积金贷款计算器，多种计算方式适用更多的场景。", "category": "数学工具", "style": "background-color: #7862db;", "type": "calc", "params": {"fields": [["贷款(元)", 800000], ["年利率(%)", 3.1], ["年限", 30]], "formula": "loan*(r/100/12)*(1+r/100/12)**(y*12)/((1+r/100/12)**(y*12)-1)", "result": "月供", "unit": "元", "vars": ["loan", "r", "y"]}}};</script>
+<script src="../lib/crypto-js.min.js"></script>
+<script src="../core.js"></script>
+<script src="../calc.js"></script>
+</body>
+</html>

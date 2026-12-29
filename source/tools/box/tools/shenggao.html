@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孩子身高预测 - 本地工具箱</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-slug="shenggao">
+<div id="app"></div>
+<script>window.TOOL_DATA={"shenggao": {"slug": "shenggao", "name": "孩子身高预测", "desc": "通过父母的身高来预测孩子的身高", "category": "健康养生", "style": "background-color: #8368e6;", "type": "calc", "params": {"fields": [["父身高(cm)", 175], ["母身高(cm)", 160], ["性别", "男"]], "formula": "(f+m+13)/2 if sex=='男' else (f+m-13)/2", "result": "预测成年身高", "unit": "cm", "vars": ["f", "m", "sex"]}}};</script>
+<script src="../lib/crypto-js.min.js"></script>
+<script src="../core.js"></script>
+<script src="../calc.js"></script>
+</body>
+</html>

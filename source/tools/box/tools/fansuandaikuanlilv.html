@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反算贷款利率计算器 - 本地工具箱</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-slug="fansuandaikuanlilv">
+<div id="app"></div>
+<script>window.TOOL_DATA={"fansuandaikuanlilv": {"slug": "fansuandaikuanlilv", "name": "反算贷款利率计算器", "desc": "通过每月的还款金额以及贷款金额来计算贷款利率", "category": "数学工具", "style": "background: linear-gradient(0deg, #102846, #4e718f);", "type": "calc", "params": {"fields": [["贷款(元)", 1000000], ["月供(元)", 6000], ["期数(月)", 240]], "formula": "12*((pay/loan)*(1-(1+pay/loan)**(-n)))", "result": "估算年利率", "unit": "%", "vars": ["loan", "pay", "n"]}}};</script>
+<script src="../lib/crypto-js.min.js"></script>
+<script src="../core.js"></script>
+<script src="../calc.js"></script>
+</body>
+</html>

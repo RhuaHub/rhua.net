@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>血液酒精含量计算 - 本地工具箱</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-slug="xueyejiujing">
+<div id="app"></div>
+<script>window.TOOL_DATA={"xueyejiujing": {"slug": "xueyejiujing", "name": "血液酒精含量计算", "desc": "帮您计算喝酒后，血液内酒精的含量", "category": "健康养生", "style": "background-color: #725cba;", "type": "calc", "params": {"fields": [["饮酒量(ml)", 500], ["酒精度(%)", 4], ["体重(kg)", 65], ["时长(小时)", 2]], "formula": "ml*abv*0.8/100/(w*0.7)-hours*0.015", "result": "估算血液酒精浓度", "unit": "%", "vars": ["ml", "abv", "w", "hours"]}}};</script>
+<script src="../lib/crypto-js.min.js"></script>
+<script src="../core.js"></script>
+<script src="../calc.js"></script>
+</body>
+</html>

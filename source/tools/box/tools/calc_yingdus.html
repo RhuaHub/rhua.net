@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布氏硬度计算器 - 本地工具箱</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-slug="calc_yingdus">
+<div id="app"></div>
+<script>window.TOOL_DATA={"calc_yingdus": {"slug": "calc_yingdus", "name": "布氏硬度计算器", "desc": "在线通过压力，钢球直径以及压痕直径来计算布氏硬度", "category": "数学工具", "style": "background: linear-gradient(45deg, #286b88, #6cb8b8);", "type": "calc", "params": {"fields": [["压力(kgf)", 3000], ["钢球直径(mm)", 10], ["压痕直径(mm)", 4]], "formula": "2*p/(Math.PI*D*(D-Math.sqrt(D*D-d*d)))", "result": "布氏硬度", "unit": "HB", "vars": ["p", "D", "d"]}}};</script>
+<script src="../lib/crypto-js.min.js"></script>
+<script src="../core.js"></script>
+<script src="../calc.js"></script>
+</body>
+</html>
