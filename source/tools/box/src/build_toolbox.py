@@ -96,13 +96,13 @@ FEATURED = [
     {
         "slug": "jietuguanjia", "name": "截图管家 · 退货截图生成器",
         "desc": "粘贴退货地址自动拆成姓名、电话、地区与详址，十余套平台模板直出 PNG",
-        "category": "站内工具", "href": "plugins/th/index.html", "style": "",
+        "category": "站内工具", "href": "plugins/th/", "style": "",
         "featured": True,
     },
     {
         "slug": "yibiaopan", "name": "仪表盘数字模板",
         "desc": "底图叠 DSEG7 数码管数字，时间与里程双图层独立调字号与位置，直接导出",
-        "category": "站内工具", "href": "plugins/yb/index.html", "style": "",
+        "category": "站内工具", "href": "plugins/yb/", "style": "",
         "featured": True,
     },
 ]
@@ -265,13 +265,13 @@ footer a{color:var(--gold-deep);border-bottom:1px solid var(--gold-line)}
 <section class="featured">
   <div class="sec-title"><span>站内精选</span><small>自己做的两个工具，已并入工具箱</small></div>
   <div class="feature-grid">
-    <a class="feature" href="plugins/th/index.html">
+    <a class="feature" href="plugins/th/">
       <div class="ftop"><span class="label">01 / 退货截图</span></div>
       <h3>截图管家 · 退货截图生成器</h3>
       <p>粘贴一整段退货地址，自动拆成姓名、电话、地区与详址，选好平台直接下载 PNG。历史记录只留当前浏览器。</p>
       <div class="sample">抖音 / 淘宝 / 拼多多 / 京东 / 唯品会 / 小红书 …</div>
     </a>
-    <a class="feature" href="plugins/yb/index.html">
+    <a class="feature" href="plugins/yb/">
       <div class="ftop"><span class="label">02 / 图片合成</span></div>
       <h3>仪表盘数字模板</h3>
       <p>底图叠 DSEG7 数码管数字，时间与里程两个图层独立调字号和位置，改完数字直接导出。</p>
