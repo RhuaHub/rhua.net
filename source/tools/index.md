@@ -1,1 +1,25 @@
-LS0tCnRpdGxlOiDlt6XlhbcKZGF0ZTogMjAyNi0xMi0yOCAyMDozMDowMAp1cGRhdGVkOiAyMDI2LTEyLTI5IDIxOjAwOjAwCmRlc2NyaXB0aW9uOiDmiZPlvIDmtY/op4jlmajlsLHog73nlKjnmoTmnKzlnLDlt6XlhbfnrrHvvJo1MTUg5Liq56a757q/5bel5YW377yM5ZCr5oiq5Zu+566h5a625LiO5Luq6KGo55uY5pWw5a2X5qih5p2/77yM5paH5Lu255WZ5Zyo6Ieq5bex6K6+5aSH5LiK44CCCi0tLQoK6L+Z6YeM5Y+q5pS25LiA57G75bel5YW377ya6Kej5Yaz5LiA5Lu25YW35L2T6bq754Om77yM5omT5byA572R6aG15bCx6IO955So77yM5LiN5rOo5YaM44CB5LiN5by55Lya5ZGY44CCCuaWh+S7tueVmeWcqOiHquW3seiuvuWkh+S4iu+8mzUxNSDkuKrlt6Xlhbflhajpg6jlnKjmnKzmnLrmtY/op4jlmajov5DooYzvvIzkuI3ot7Povazku7vkvZXlpJbpg6jnvZHnq5njgIIKClvmiZPlvIDlt6XlhbfnrrEg4oaSXSgvdG9vbHMvYm94LykKCiMjIOermeWGheWBmueahAoKIyMjIOaIquWbvueuoeWutiDCtyDpgIDotKfmiKrlm77nlJ/miJDlmagK57KY6LS05LiA5pW05q616YCA6LSn5Zyw5Z2A77yM6Ieq5Yqo5ouG5oiQ5aeT5ZCN44CB55S16K+d44CB5Zyw5Yy65ZKM6K+m57uG5Zyw5Z2A77yM6YCJ5aW95bmz5Y+w55u05o6l5LiL6L29IFBOR++8jOS4jeeUqOWFiOi3s+i9rOmihOiniOOAggpbcmh1YS5uZXQvdG9vbHMvYm94L3BsdWdpbnMvdGgvXSgvdG9vbHMvYm94L3BsdWdpbnMvdGgvKSDCtyDlnLDlnYDlj6rlnKjmnKzmnLrop6PmnpDvvIzljoblj7LorrDlvZXlj6rnlZnlvZPliY3mtY/op4jlmaggwrcg5oqW6Z+zIC8g5reY5a6dIC8g5ou85aSa5aSaIC8g5Lqs5LicIC8g5ZSv5ZOB5LyaIC8g5bCP57qi5LmmIC8g5b6X54mp562J5Y2B5L2Z5aWX5qih5p2/CgojIyMg5Luq6KGo55uY5pWw5a2X5qih5p2/CuW6leWbvuWPoCBEU0VHNyDmlbDnoIHnrqHmlbDlrZfvvIzml7bpl7TkuI7ph4znqIvkuKTkuKrlm77lsYLni6znq4vosIPlrZflj7flkozkvY3nva7vvIzmlLnlrozmlbDlrZfnm7TmjqXlr7zlh7rjgIIKW3JodWEubmV0L3Rvb2xzL2JveC9wbHVnaW5zL3liL10oL3Rvb2xzL2JveC9wbHVnaW5zL3liLykgwrcg5pys5Zyw5ZCI5oiQIMK3IOebtOaOpeaJk+W8gFvnvJbovpHlmahdKC90b29scy9ib3gvcGx1Z2lucy95Yi9kYXNoYm9hcmQuaHRtbCkKCi0tLQoK5pyJ5Yir55qE6aG65omL5bel5YW377yM5qyi6L+O5Y+R5L+h5ZGK6K+J5oiR77yaYWRtaW5Acmh1YS5uZXTjgIIK
+---
+title: 工具
+date: 2026-12-28 20:30:00
+updated: 2026-12-29 21:00:00
+description: 打开浏览器就能用的本地工具箱：515 个离线工具，含截图管家与仪表盘数字模板，文件留在自己设备上。
+---
+
+这里只收一类工具：解决一件具体麻烦，打开网页就能用，不注册、不弹会员。
+文件留在自己设备上；515 个工具全部在本机浏览器运行，不跳转任何外部网站。
+
+[打开工具箱 →](/tools/box/)
+
+## 站内做的
+
+### 截图管家 · 退货截图生成器
+粘贴一整段退货地址，自动拆成姓名、电话、地区和详细地址，选好平台直接下载 PNG，不用先跳转预览。
+[rhua.net/tools/box/plugins/th/](/tools/box/plugins/th/) · 地址只在本机解析，历史记录只留当前浏览器 · 抖音 / 淘宝 / 拼多多 / 京东 / 唯品会 / 小红书 / 得物等十余套模板
+
+### 仪表盘数字模板
+底图叠 DSEG7 数码管数字，时间与里程两个图层独立调字号和位置，改完数字直接导出。
+[rhua.net/tools/box/plugins/yb/](/tools/box/plugins/yb/) · 本地合成 · 直接打开[编辑器](/tools/box/plugins/yb/dashboard.html)
+
+---
+
+有别的顺手工具，欢迎发信告诉我：admin@rhua.net。

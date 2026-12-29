@@ -1,1 +1,60 @@
-bmFtZTogQnVpbGQgbG9jYWwgdG9vbGJveAoKb246CiAgcHVzaDoKICAgIGJyYW5jaGVzOiBbbWFpbl0KICAgIHBhdGhzOgogICAgICAtICdzb3VyY2UvdG9vbHMvYm94L3NyYy8qKicKICAgICAgLSAnLmdpdGh1Yi93b3JrZmxvd3MvdG9vbGJveC1idWlsZC55bWwnCiAgd29ya2Zsb3dfZGlzcGF0Y2g6CgpwZXJtaXNzaW9uczoKICBjb250ZW50czogd3JpdGUKCmpvYnM6CiAgYnVpbGQ6CiAgICBpZjogIiFjb250YWlucyhnaXRodWIuZXZlbnQuaGVhZF9jb21taXQubWVzc2FnZSwgJ1t0b29sYm94LWJ1aWxkXScpIgogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgc3RlcHM6CiAgICAgIC0gdXNlczogYWN0aW9ucy9jaGVja291dEB2NAogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtcHl0aG9uQHY1CiAgICAgICAgd2l0aDoKICAgICAgICAgIHB5dGhvbi12ZXJzaW9uOiAnMy4xMScKICAgICAgLSBuYW1lOiBBc3NlbWJsZSB0b29sYm94CiAgICAgICAgcnVuOiB8CiAgICAgICAgICBzZXQgLWUKICAgICAgICAgIEJPWD1zb3VyY2UvdG9vbHMvYm94CiAgICAgICAgICBta2RpciAtcCAiJEJPWC9saWIiICIkQk9YL3Rvb2xzIiAiJEJPWC9wbHVnaW5zIgogICAgICAgICAgY3AgIiRCT1giL3NyYy8qLmpzICIkQk9YIi9zcmMvc3R5bGUuY3NzICIkQk9YIi8KICAgICAgICAgICMg5bm25YWl56uZ5YaF5Lik5Liq5bel5YW3CiAgICAgICAgICBjcCAtYSBzb3VyY2UvdGggIiRCT1gvcGx1Z2lucy90aCIKICAgICAgICAgIGNwIC1hIHNvdXJjZS95YiAiJEJPWC9wbHVnaW5zL3liIgogICAgICAgICAgIyDlrprniYjnprvnur/kvp3otZblupMKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9jcnlwdG8tanNANC4yLjAvY3J5cHRvLWpzLm1pbi5qcyAtbyAiJEJPWC9saWIvY3J5cHRvLWpzLm1pbi5qcyIKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9zbS1jcnlwdG9AMC41LjkvZGlzdC9zbTIuanMgLW8gIiRCT1gvbGliL3NtMi5qcyIKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9zbS1jcnlwdG9AMC41LjkvZGlzdC9zbTMuanMgLW8gIiRCT1gvbGliL3NtMy5qcyIKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9zbS1jcnlwdG9AMC41LjkvZGlzdC9zbTQuanMgLW8gIiRCT1gvbGliL3NtNC5qcyIKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9qc3ppcEAzLjEwLjEvZGlzdC9qc3ppcC5taW4uanMgLW8gIiRCT1gvbGliL2pzemlwLm1pbi5qcyIKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9qcy15YW1sQDQuMS4wL2Rpc3QvanMteWFtbC5taW4uanMgLW8gIiRCT1gvbGliL3lhbWwubWluLmpzIgogICAgICAgICAgY3VybCAtZnNTTCBodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvbnBtL3Bpbnlpbi1wcm9AMy4yNi4wL2Rpc3QvaW5kZXgubWluLmpzIC1vICIkQk9YL2xpYi9waW55aW4tcHJvLm1pbi5qcyIKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9xcmNvZGUtZ2VuZXJhdG9yQDEuNC40L3FyY29kZS5taW4uanMgLW8gIiRCT1gvbGliL3FyY29kZS5taW4uanMiCiAgICAgICAgICBjdXJsIC1mc1NMIGh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9ucG0vanNiYXJjb2RlQDMuMTEuNi9kaXN0L0pzQmFyY29kZS5hbGwubWluLmpzIC1vICIkQk9YL2xpYi9Kc0JhcmNvZGUubWluLmpzIgogICAgICAgICAgY3VybCAtZnNTTCBodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvbnBtL2pzcXJAMS40LjAvZGlzdC9qc1FSLmpzIC1vICIkQk9YL2xpYi9qc1FSLm1pbi5qcyIKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9wZGYtbGliQDEuMTcuMS9kaXN0L3BkZi1saWIubWluLmpzIC1vICIkQk9YL2xpYi9wZGYtbGliLm1pbi5qcyIKICAgICAgICAgIGN1cmwgLWZzU0wgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9wZGZqcy1kaXN0QDIuMTYuMTA1L2J1aWxkL3BkZi5taW4uanMgLW8gIiRCT1gvbGliL3BkZi5taW4uanMiCiAgICAgICAgICBjdXJsIC1mc1NMIGh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9ucG0vcGRmanMtZGlzdEAyLjE2LjEwNS9idWlsZC9wZGYud29ya2VyLm1pbi5qcyAtbyAiJEJPWC9saWIvcGRmLndvcmtlci5taW4uanMiCiAgICAgICAgICBjdXJsIC1mc1NMIGh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9ucG0vcGFrb0AyLjEuMC9kaXN0L3Bha28ubWluLmpzIC1vICIkQk9YL2xpYi9wYWtvLm1pbi5qcyIKICAgICAgICAgICMg55Sf5oiQIDUxNSDkuKrlt6XlhbfpobXkuI7ntKLlvJUKICAgICAgICAgIHB5dGhvbiAiJEJPWC9zcmMvYnVpbGRfdG9vbGJveC5weSIgLS1vdXQgIiRCT1giIC0tZGF0YSAiJEJPWC9zcmMvZGFvdHRfdG9vbHMuanNvbiIKICAgICAgICAgICMg57uZ5bm25YWl5bel5YW35Yqg6L+U5Zue6ZO+5o6lCiAgICAgICAgICBweXRob24gIiRCT1gvc3JjL3BhdGNoX3BsdWdpbnMucHkiICIkQk9YIgogICAgICAgICAgIyDljp/ni6znq4vlhaXlj6Plt7LlubblhaXlt6XlhbfnrrHvvIzkuqTnlLEgX3JlZGlyZWN0cyAzMDEg5Zue5b2SCiAgICAgICAgICBybSAtcmYgc291cmNlL3RoIHNvdXJjZS95YgogICAgICAtIG5hbWU6IENvbW1pdCBnZW5lcmF0ZWQgdG9vbGJveAogICAgICAgIHJ1bjogfAogICAgICAgICAgZ2l0IGNvbmZpZyB1c2VyLm5hbWUgImdpdGh1Yi1hY3Rpb25zW2JvdF0iCiAgICAgICAgICBnaXQgY29uZmlnIHVzZXIuZW1haWwgIjQxODk4MjgyK2dpdGh1Yi1hY3Rpb25zW2JvdF1AdXNlcnMubm9yZXBseS5naXRodWIuY29tIgogICAgICAgICAgZ2l0IGFkZCAtQSBzb3VyY2UvdG9vbHMvYm94IHNvdXJjZS90aCBzb3VyY2UveWIKICAgICAgICAgIGlmIGdpdCBkaWZmIC0tY2FjaGVkIC0tcXVpZXQ7IHRoZW4gZXhpdCAwOyBmaQogICAgICAgICAgZ2l0IGNvbW1pdCAtbSAiY2hvcmU6IGFzc2VtYmxlIGxvY2FsIHRvb2xib3ggW3Rvb2xib3gtYnVpbGRdIgogICAgICAgICAgZ2l0IHB1c2gK
+name: Build local toolbox
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/tools/box/src/**'
+      - '.github/workflows/toolbox-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: "!contains(github.event.head_commit.message, '[toolbox-build]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Assemble toolbox
+        run: |
+          set -e
+          BOX=source/tools/box
+          mkdir -p "$BOX/lib" "$BOX/tools" "$BOX/plugins"
+          cp "$BOX"/src/*.js "$BOX"/src/style.css "$BOX"/
+          # 并入站内两个工具
+          cp -a source/th "$BOX/plugins/th"
+          cp -a source/yb "$BOX/plugins/yb"
+          # 定版离线依赖库
+          curl -fsSL https://cdn.jsdelivr.net/npm/crypto-js@4.2.0/crypto-js.min.js -o "$BOX/lib/crypto-js.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/sm-crypto@0.5.9/dist/sm2.js -o "$BOX/lib/sm2.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/sm-crypto@0.5.9/dist/sm3.js -o "$BOX/lib/sm3.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/sm-crypto@0.5.9/dist/sm4.js -o "$BOX/lib/sm4.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js -o "$BOX/lib/jszip.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js -o "$BOX/lib/yaml.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.min.js -o "$BOX/lib/pinyin-pro.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js -o "$BOX/lib/qrcode.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js -o "$BOX/lib/JsBarcode.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js -o "$BOX/lib/jsQR.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js -o "$BOX/lib/pdf-lib.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/pdfjs-dist@2.16.105/build/pdf.min.js -o "$BOX/lib/pdf.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/pdfjs-dist@2.16.105/build/pdf.worker.min.js -o "$BOX/lib/pdf.worker.min.js"
+          curl -fsSL https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js -o "$BOX/lib/pako.min.js"
+          # 生成 515 个工具页与索引
+          python "$BOX/src/build_toolbox.py" --out "$BOX" --data "$BOX/src/daott_tools.json"
+          # 给并入工具加返回链接
+          python "$BOX/src/patch_plugins.py" "$BOX"
+          # 原独立入口已并入工具箱，交由 _redirects 301 回归
+          rm -rf source/th source/yb
+      - name: Commit generated toolbox
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A source/tools/box source/th source/yb
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: assemble local toolbox [toolbox-build]"
+          git push

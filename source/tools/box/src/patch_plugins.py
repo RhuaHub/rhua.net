@@ -1,1 +1,34 @@
-IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi57uZ5bm25YWl5bel5YW3566x55qE5oiq5Zu+566h5a625LiO5Luq6KGo55uY5pWw5a2X5qih5p2/5Yqg6L+U5Zue6ZO+5o6l44CCIiIiCmltcG9ydCBzeXMKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgpib3ggPSBQYXRoKHN5cy5hcmd2WzFdKSBpZiBsZW4oc3lzLmFyZ3YpID4gMSBlbHNlIFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnQucGFyZW50CmxpbmsgPSAnPGEgaHJlZj0iLi4vLi4vaW5kZXguaHRtbCIgc3R5bGU9ImZvbnQtc2l6ZToxMnB4O2NvbG9yOnZhcigtLWdvbGQtZGVlcCwjOTY3MzNkKTt0ZXh0LWRlY29yYXRpb246bm9uZTtib3JkZXItYm90dG9tOjFweCBzb2xpZCByZ2JhKDE1MCwxMTUsNjEsLjM1KTtwYWRkaW5nLWJvdHRvbToxcHgiPuKGkCDov5Tlm57lt6XlhbfnrrE8L2E+JwoKcCA9IGJveCAvICdwbHVnaW5zL3RoL2luZGV4Lmh0bWwnCmlmIHAuZXhpc3RzKCk6CiAgICBzID0gcC5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykKICAgIHMgPSBzLnJlcGxhY2UoJzxzcGFuIGNsYXNzPSJwcml2YWN5Ij48aT48L2k+5YWN6LS55L2/55SoIMK3IOacrOWcsOWkhOeQhjwvc3Bhbj4nLAogICAgICAgICAgICAgICAgICAnPHNwYW4gY2xhc3M9InByaXZhY3kiPjxpPjwvaT7lhY3otLnkvb/nlKggwrcg5pys5Zyw5aSE55CGICZuYnNwOyAnICsgbGluayArICc8L3NwYW4+JykKICAgIHAud3JpdGVfdGV4dChzLCBlbmNvZGluZz0ndXRmLTgnKQoKcCA9IGJveCAvICdwbHVnaW5zL3liL2luZGV4Lmh0bWwnCmlmIHAuZXhpc3RzKCk6CiAgICBzID0gcC5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykKICAgIHMgPSBzLnJlcGxhY2UoJzxhIGNsYXNzPSJidG4iIGhyZWY9ImRhc2hib2FyZC5odG1sIj7miZPlvIDnvJbovpHlmagg4oaSPC9hPicsCiAgICAgICAgICAgICAgICAgICc8YSBjbGFzcz0iYnRuIiBocmVmPSJkYXNoYm9hcmQuaHRtbCI+5omT5byA57yW6L6R5ZmoIOKGkjwvYT4gJm5ic3A7ICcgKwogICAgICAgICAgICAgICAgICBsaW5rLnJlcGxhY2UoJ3ZhcigtLWdvbGQtZGVlcCwjOTY3MzNkKScsICcjOWZjNGE4JykucmVwbGFjZSgncmdiYSgxNTAsMTE1LDYxLC4zNSknLCAncmdiYSgxNTksMTk2LDE2OCwuNCknKSkKICAgIHAud3JpdGVfdGV4dChzLCBlbmNvZGluZz0ndXRmLTgnKQoKcCA9IGJveCAvICdwbHVnaW5zL3liL2Rhc2hib2FyZC5odG1sJwppZiBwLmV4aXN0cygpOgogICAgcyA9IHAucmVhZF90ZXh0KGVuY29kaW5nPSd1dGYtOCcpCiAgICBpZiAnYmFja2JveCcgbm90IGluIHM6CiAgICAgICAgcyA9IHMucmVwbGFjZSgnICBoMSB7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDYwMDsgbWFyZ2luOiAwIDAgMTJweDsgfScsCiAgICAgICAgICAgICAgICAgICAgICAnICBoMSB7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDYwMDsgbWFyZ2luOiAwIDAgMTJweDsgfVxuJwogICAgICAgICAgICAgICAgICAgICAgJyAgLmJhY2tib3ggeyB3aWR0aDoxMDAlOyBtYXgtd2lkdGg6MTc3M3B4OyBtYXJnaW4tYm90dG9tOjEwcHg7IGZvbnQtc2l6ZToxMnB4OyB9XG4nCiAgICAgICAgICAgICAgICAgICAgICAnICAuYmFja2JveCBhIHsgY29sb3I6I2M5YTY2YjsgdGV4dC1kZWNvcmF0aW9uOm5vbmU7IGJvcmRlci1ib3R0b206MXB4IHNvbGlkIHJnYmEoMjAxLDE2NiwxMDcsLjM1KTsgfScpCiAgICAgICAgcyA9IHMucmVwbGFjZSgnPGJvZHk+XG4nLCAnPGJvZHk+XG4gIDxkaXYgY2xhc3M9ImJhY2tib3giPjxhIGhyZWY9Ii4uLy4uL2luZGV4Lmh0bWwiPuKGkCDov5Tlm57lt6XlhbfnrrE8L2E+PC9kaXY+XG4nLCAxKQogICAgcC53cml0ZV90ZXh0KHMsIGVuY29kaW5nPSd1dGYtOCcpCnByaW50KCdwYXRjaGVkIHBsdWdpbnMnKQo=
+# -*- coding: utf-8 -*-
+"""给并入工具箱的截图管家与仪表盘数字模板加返回链接。"""
+import sys
+from pathlib import Path
+
+box = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+link = '<a href="../../index.html" style="font-size:12px;color:var(--gold-deep,#96733d);text-decoration:none;border-bottom:1px solid rgba(150,115,61,.35);padding-bottom:1px">← 返回工具箱</a>'
+
+p = box / 'plugins/th/index.html'
+if p.exists():
+    s = p.read_text(encoding='utf-8')
+    s = s.replace('<span class="privacy"><i></i>免费使用 · 本地处理</span>',
+                  '<span class="privacy"><i></i>免费使用 · 本地处理 &nbsp; ' + link + '</span>')
+    p.write_text(s, encoding='utf-8')
+
+p = box / 'plugins/yb/index.html'
+if p.exists():
+    s = p.read_text(encoding='utf-8')
+    s = s.replace('<a class="btn" href="dashboard.html">打开编辑器 →</a>',
+                  '<a class="btn" href="dashboard.html">打开编辑器 →</a> &nbsp; ' +
+                  link.replace('var(--gold-deep,#96733d)', '#9fc4a8').replace('rgba(150,115,61,.35)', 'rgba(159,196,168,.4)'))
+    p.write_text(s, encoding='utf-8')
+
+p = box / 'plugins/yb/dashboard.html'
+if p.exists():
+    s = p.read_text(encoding='utf-8')
+    if 'backbox' not in s:
+        s = s.replace('  h1 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }',
+                      '  h1 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }\n'
+                      '  .backbox { width:100%; max-width:1773px; margin-bottom:10px; font-size:12px; }\n'
+                      '  .backbox a { color:#c9a66b; text-decoration:none; border-bottom:1px solid rgba(201,166,107,.35); }')
+        s = s.replace('<body>\n', '<body>\n  <div class="backbox"><a href="../../index.html">← 返回工具箱</a></div>\n', 1)
+    p.write_text(s, encoding='utf-8')
+print('patched plugins')
