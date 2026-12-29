@@ -26,3 +26,7 @@
 /th/* /tools/box/plugins/th/:splat       301
 /yb   /tools/box/plugins/yb/index.html   301
 /yb/* /tools/box/plugins/yb/:splat       301
+
+# 2026-12-29 工具栏页取消，点开工具栏直接进工具箱
+/tools   /tools/box/  301
+/tools/  /tools/box/  301
