@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {# 工具箱静态页在 Workers Assets 下访问 .html 会 307 到无后缀地址，sitemap 直接给最终直链 #}
   {% for post in posts %}
   <url>
-    <loc>{{ post.permalink | uriencode }}</loc>
+    <loc>{{ post.permalink | replace('.html', '') | uriencode }}</loc>
     {% if post.updated %}
     <lastmod>{{ post.updated | formatDate }}</lastmod>
     {% elif post.date %}
