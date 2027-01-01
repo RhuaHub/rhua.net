@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仪表盘时间 / 里程模板</title>
+<style>
+  @font-face {
+    font-family: 'DSEG7';
+    src: url('fonts/DSEG7Classic-Regular.woff2') format('woff2');
+    font-weight: normal;
+  }
+  @font-face {
+    font-family: 'DSEG7';
+    src: url('fonts/DSEG7Classic-Bold.woff2') format('woff2');
+    font-weight: bold;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #1c1f22; color: #e8ecef;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 16px;
+  }
+  h1 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+  .panel {
+    width: 100%; max-width: 1773px; background: #26292d; border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
+    gap: 18px; align-items: center;
+  }
+  .group { display: flex; flex-direction: column; gap: 6px; }
+  .group label { font-size: 12px; color: #9aa4ab; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  input[type="text"] {
+    background: #16181b; border: 1px solid #3a4046; border-radius: 6px;
+    color: #fff6d8; font-family: 'DSEG7', monospace; font-size: 18px;
+    padding: 6px 10px; letter-spacing: 2px; width: 130px;
+  }
+  input[type="range"] { width: 110px; }
+  button { background: #2f6f4f; color: #fff; border: none; border-radius: 6px;
+    padding: 9px 18px; font-size: 14px; cursor: pointer; }
+  button:hover { background: #38865f; }
+  button.ghost { background: transparent; color: #9aa4ab; border: 1px solid #3a4046; }
+  button.ghost:hover { color: #e8ecef; border-color: #55606a; background: transparent; }
+  .stage-wrap { position: relative; }
+  #stage {
+    position: relative; transform-origin: top left;
+    width: 1773px; height: 1330px;
+  }
+  #base { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .digit-layer {
+    position: absolute;
+    font-family: 'DSEG7', monospace;
+    font-weight: bold;
+    color: #fffbe9;
+    letter-spacing: 2px;
+    text-shadow:
+      0 0 3px rgba(255,250,220,.85),
+      0 0 8px rgba(238,212,162,.7),
+      0 0 18px rgba(208,178,122,.45);
+    white-space: nowrap;
+    line-height: 1;
+    transform-origin: left top;
+  }
+  .hint { font-size: 12px; color: #7d878d; }
+  .stage-wrap { overflow: hidden; border-radius: 8px; }
+
+  /* 移动端适配 */
+  @media (max-width: 720px) {
+    body { padding: 12px; }
+    h1 { font-size: 14px; text-align: center; }
+    .panel { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 14px; }
+    .group { width: 100%; }
+    .row { flex-wrap: wrap; }
+    input[type="text"] { width: 100%; max-width: 200px; }
+    input[type="range"] { width: 100%; max-width: 180px; flex: 1; }
+    .hint { width: 100%; }
+    button { padding: 10px 16px; flex: 1; min-height: 44px; }
+    .stage-wrap { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <h1>仪表盘模板 —— 时间、里程为两个独立图层，直接改数字即可</h1>
+
+  <div class="panel">
+    <div class="group">
+      <label>时间（左侧图层）</label>
+      <div class="row">
+        <input id="timeInput" type="text" value="16:36" maxlength="5" spellcheck="false">
+      </div>
+      <div class="row hint">
+        字号 <input id="timeSize" type="range" min="30" max="90" value="46">
+        横移 <input id="timeX" type="range" min="700" max="950" value="732">
+        纵移 <input id="timeY" type="range" min="960" max="1100" value="1023">
+      </div>
+    </div>
+
+    <div class="group">
+      <label>里程（右侧图层，单位 km）</label>
+      <div class="row">
+        <input id="odoInput" type="text" value="74237" maxlength="6" spellcheck="false">
+      </div>
+      <div class="row hint">
+        字号 <input id="odoSize" type="range" min="30" max="90" value="46">
+        横移 <input id="odoX" type="range" min="880" max="1150" value="950">
+        纵移 <input id="odoY" type="range" min="960" max="1100" value="1023">
+      </div>
+    </div>
+
+    <div class="group">
+      <label>&nbsp;</label>
+      <div class="row">
+        <button id="nowBtn">填当前时间</button>
+        <button id="resetBtn" class="ghost">恢复默认</button>
+        <button id="exportBtn">导出 PNG</button>
+      </div>
+      <span class="hint">导出为原始分辨率图片 · 调整参数自动保存</span>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <div id="stage">
+      <img id="base" src="dashboard_base.png" alt="底图">
+      <div id="layerTime" class="digit-layer"></div>
+      <div id="layerOdo" class="digit-layer"></div>
+    </div>
+  </div>
+
+<script>
+  const W = 1773, H = 1330, STORE_KEY = 'yb-dashboard-state';
+  const $ = id => document.getElementById(id);
+
+  const DEFAULTS = {
+    time: { text: '16:36', size: 46, x: 732, y: 1023, scale: 0.79 },
+    odo:  { text: '74237', size: 46, x: 950, y: 1023, scale: 0.79 }
+  };
+
+  // 载入本地保存的参数
+  let state;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+    state = saved && saved.time && saved.odo
+      ? { time: { ...DEFAULTS.time, ...saved.time }, odo: { ...DEFAULTS.odo, ...saved.odo } }
+      : JSON.parse(JSON.stringify(DEFAULTS));
+  } catch { state = JSON.parse(JSON.stringify(DEFAULTS)); }
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function applyLayer(layer, cfg) {
+    layer.textContent = cfg.text;
+    layer.style.left = cfg.x + 'px';
+    layer.style.top = cfg.y + 'px';
+    layer.style.fontSize = cfg.size + 'px';
+    layer.style.transform = `scaleX(${cfg.scale})`;
+  }
+
+  function render() {
+    applyLayer($('layerTime'), state.time);
+    applyLayer($('layerOdo'), state.odo);
+  }
+
+  // 输入绑定（输入框 + 滑块统一走这里，自动持久化）
+  function bind(inputId, key, prop) {
+    const el = $(inputId);
+    el.value = state[key][prop];
+    el.addEventListener('input', e => {
+      const v = prop === 'text' ? e.target.value : Number(e.target.value);
+      if (!Number.isNaN(v)) { state[key][prop] = v; render(); saveState(); }
+    });
+  }
+  for (const key of ['time', 'odo']) {
+    const sfx = key === 'time' ? 'time' : 'odo';
+    bind(`${sfx}Input`, key, 'text');
+    bind(`${sfx}Size`, key, 'size');
+    bind(`${sfx}X`, key, 'x');
+    bind(`${sfx}Y`, key, 'y');
+  }
+
+  // 填当前时间
+  $('nowBtn').addEventListener('click', () => {
+    const t = new Date();
+    const text = String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
+    state.time.text = text;
+    $('timeInput').value = text;
+    render(); saveState();
+  });
+
+  // 恢复默认
+  $('resetBtn').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(DEFAULTS));
+    localStorage.removeItem(STORE_KEY);
+    for (const key of ['time', 'odo']) {
+      $(key === 'time' ? 'timeInput' : 'odoInput').value = state[key].text;
+      $(key === 'time' ? 'timeSize' : 'odoSize').value = state[key].size;
+      $(key === 'time' ? 'timeX' : 'odoX').value = state[key].x;
+      $(key === 'time' ? 'timeY' : 'odoY').value = state[key].y;
+    }
+    render();
+  });
+
+  // 预览缩放，适配窗口（移动端以宽度为准）
+  function fit() {
+    const wrap = document.querySelector('.stage-wrap');
+    const isMobile = window.innerWidth <= 720;
+    const vBudget = isMobile ? 90 : 200;
+    const scale = Math.max(
+      Math.min((window.innerWidth - 24) / W, (window.innerHeight - vBudget) / H, 1),
+      0.05
+    );
+    $('stage').style.transform = `scale(${scale})`;
+    wrap.style.width = W * scale + 'px';
+    wrap.style.height = H * scale + 'px';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 100));
+
+  // 导出 PNG（原始分辨率），兼容移动端
+  $('exportBtn').addEventListener('click', async () => {
+    const btn = $('exportBtn');
+    btn.disabled = true;
+    btn.textContent = '生成中…';
+    try {
+      // 确保字体已加载，避免 canvas 回退到 monospace
+      try { await document.fonts.load(`bold 46px 'DSEG7'`); } catch {}
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.src = 'dashboard_base.png';
+      await Promise.race([
+        img.decode(),
+        new Promise((res, rej) => { img.onload = res; img.onerror = rej; })
+      ]);
+      ctx.drawImage(img, 0, 0, W, H);
+
+      // 三层暖光，贴近实车 LCD 的暖黄辉光
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#fffbe9';
+      const drawText = (cfg, shadowColor, blur) => {
+        ctx.save();
+        ctx.translate(cfg.x, cfg.y);
+        ctx.scale(cfg.scale, 1);
+        ctx.font = `bold ${cfg.size}px 'DSEG7', monospace`;
+        ctx.shadowColor = shadowColor;
+        ctx.shadowBlur = blur;
+        ctx.fillText(cfg.text, 0, 0);
+        ctx.restore();
+      };
+      for (const cfg of [state.time, state.odo]) {
+        drawText(cfg, 'rgba(255,250,220,.85)', 3);
+        drawText(cfg, 'rgba(238,212,162,.7)', 8);
+        drawText(cfg, 'rgba(208,178,122,.45)', 16);
+      }
+
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('toBlob failed');
+      const fname = `仪表盘_${state.time.text.replace(':', '')}_${state.odo.text}.png`;
+
+      // 移动端优先：Web Share 可唤起「存储图像」（iOS）/「下载」（Android）
+      const file = new File([blob], fname, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: '仪表盘' });
+        return;
+      }
+
+      // 桌面 / 老安卓：download 下载
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (err) {
+      // 用户取消分享不算失败
+      if (err && err.name === 'AbortError') return;
+      alert('导出失败：' + (err && err.message ? err.message : err));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '导出 PNG';
+    }
+  });
+
+  render();
+  fit();
+</script>
+</body>
+</html>
