@@ -7,14 +7,29 @@ try { const saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (Ar
 function toast(message) { $('toast').textContent = message; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3200); }
 function values() { return Object.fromEntries(['name','phone','address'].map(k => [k,$(k).value.trim()])); }
 function valid() { const v=values(); if (!v.name || !v.phone || !v.address) { toast('请先填写完整的姓名、电话和地址'); return false; } return true; }
-function saveHistory() { const v=values(); history = [v,...history.filter(x => JSON.stringify(x)!==JSON.stringify(v))].slice(0,20); try { localStorage.setItem(storageKey,JSON.stringify(history)); } catch { toast('浏览器存储不可用，图片仍可下载'); } renderHistory(); }
+function saveHistory() { const v=values(); history = [v,...history.filter(x => JSON.stringify(x)!==JSON.stringify(v))].slice(0,20); try { localStorage.setItem(storageKey,JSON.stringify(history)); } catch { toast('浏览器存储不可用，图片仍可下载'); } }
 function renderHistory() { $('history-count').textContent=history.length; $('history').replaceChildren(); for(const v of history) { const b=document.createElement('button'); b.className='history-item'; b.textContent=`${v.name} ${v.phone} · ${v.address}`; b.onclick=()=>{ for(const k of ['name','phone','address']) $(k).value=v[k]; showParsed(v); $('raw').value=`${v.name} ${v.phone} ${v.address}`; }; $('history').append(b); } }
+// 静态表达式求值：避免 Function() 触发 CSP unsafe-eval 拦截，覆盖 templates.json 中的全部表达式写法
+const getPath = (expr, d) => expr.trim().split('.').reduce((o, k) => o == null ? undefined : o[k], d);
+const evalCond = (expr, d) => {
+ const m = expr.trim().match(/^([\w.]+)\s*(===|!==)\s*'([^']*)'$/);
+ if (m) { const v = getPath(m[1], d); return m[2] === '===' ? v === m[3] : v !== m[3]; }
+ return !!getPath(expr, d);
+};
+function evalExpr(expr, d) {
+ const s = expr.trim();
+ let m;
+ if ((m = s.match(/^([\w.]+)\s*\|\|\s*'([^']*)'$/))) return getPath(m[1], d) || m[2];
+ if ((m = s.match(/^(.+?)\s*\?\s*'([^']*)'\s*:\s*'([^']*)'$/))) return evalCond(m[1], d) ? m[2] : m[3];
+ if ((m = s.match(/^([\w.]+)\s*\+\s*([\w.]+)$/))) return Number(getPath(m[1], d)) + Number(getPath(m[2], d));
+ return getPath(s, d);
+}
 function render() {
  const t=templates.find(x=>x.key===selected); if(!t)return;
  const v=values(), now=new Date();
  const d={...v,statusBarHeight:24,navBarHeight:44,selectedMethod:'self',selectedShipping:'self',addressCollapsed:false,returnAddress:v,merchantAddress:v,addressInfo:{name:v.name,phone:v.phone,detail:v.address},trackingNumber:'',selectedCompany:'',selectedExpress:'',canSubmit:false,countdown:'6天23小时59分',deadlineDate:`${now.getMonth()+1}月${now.getDate()}日`,returnInstruction:'请保持商品及包装完好，寄回前核对商家地址',currentTime:now.toTimeString().slice(0,5),discount:'3.0',randomHour:'23'};
  // Expressions come exclusively from the repository's trusted WXML templates.
- const html=t.html.replace(/\{\{([\s\S]*?)\}\}/g,(_,expression)=>{try{return esc(Function(...Object.keys(d),`"use strict";return (${expression});`)(...Object.values(d)));}catch{return '';}});
+ const html=t.html.replace(/\{\{([\s\S]*?)\}\}/g,(_,expression)=>{try{return esc(evalExpr(expression, d) ?? '');}catch{return '';}});
  $('preview').srcdoc=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=375"><style>${t.css}</style></head><body>${html}</body></html>`;
 }
 function initPlatforms() { for(const t of templates){const b=document.createElement('button');b.className='platform'+(t.key===selected?' active':'');b.setAttribute('aria-pressed',String(t.key===selected));b.innerHTML=`<img src="images/${esc(t.icon)}.png" alt=""><span>${esc(t.label)}</span>`;b.onclick=()=>{selected=t.key;document.querySelectorAll('.platform').forEach(el=>{el.classList.toggle('active',el===b);el.setAttribute('aria-pressed',String(el===b));});render();};$('platforms').append(b);} }
@@ -49,9 +64,10 @@ $('save').onclick=async()=>{
  const canvas=await html2canvas(doc.body,{scale:2,width:375,windowWidth:375,windowHeight:812,height:Math.max(812,doc.documentElement.scrollHeight,doc.body.scrollHeight),backgroundColor:'#ffffff',useCORS:true,logging:false});
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG export failed');
  const name=`截图管家-${templates.find(t=>t.key===selected).label}-${Date.now()}.png`;
- // iOS Safari 不支持 a.download，优先走 Web Share（分享面板可「存储到照片」），失败降级下载
+ // 仅 iOS Safari 不支持 a.download，走 Web Share（分享面板可「存储到照片」）；桌面端直接下载，避免误触系统分享且无超时
+ const isIOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let done=false;
- try{const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});done=true;toast('图片已生成');}}catch(e){if(e&&e.name==='AbortError')return;}
+ if(isIOS){try{const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});done=true;toast('图片已生成');}}catch(e){if(e&&e.name==='AbortError')return;}}
  if(!done){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('图片已生成，请查看浏览器下载');}
  saveHistory();
  }catch(error){console.error(error);toast('图片生成失败，请刷新页面后重试');}finally{button.disabled=false;button.textContent='免费生成并下载截图';}
