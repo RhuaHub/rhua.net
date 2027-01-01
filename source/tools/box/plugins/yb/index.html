@@ -1,42 +1,41 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>仪表盘数字模板工具</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; background: #1c1f22; color: #e8ecef;
+  .yb-intro, .yb-intro * { box-sizing: border-box; }
+  .yb-intro {
+    margin: 0 auto; max-width: 608px; background: #1c1f22; color: #e8ecef;
     font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
     display: flex; align-items: center; justify-content: center; padding: 24px;
   }
-  .card {
+  .yb-intro .card {
     max-width: 560px; width: 100%; background: #26292d; border-radius: 12px;
     padding: 28px 30px;
   }
-  h1 { font-size: 20px; margin: 0 0 8px; font-weight: 600; }
-  .sub { font-size: 13px; color: #9aa4ab; margin: 0 0 20px; line-height: 1.7; }
-  .glow {
+  .yb-intro h1, #article-container .yb-intro h1 {
+    font-size: 20px; margin: 0 0 8px; font-weight: 600; color: #e8ecef; line-height: 1.4;
+  }
+  .yb-intro .sub, #article-container .yb-intro .sub {
+    font-size: 13px; color: #9aa4ab; margin: 0 0 20px; line-height: 1.7;
+  }
+  .yb-intro .glow, #article-container .yb-intro .glow {
     color: #fffbe9;
     text-shadow: 0 0 3px rgba(255,250,220,.85), 0 0 8px rgba(238,212,162,.7);
   }
-  .preview {
+  .yb-intro .preview {
     display: block; border-radius: 8px; overflow: hidden; margin-bottom: 20px;
     border: 1px solid #3a4046;
   }
-  .preview img { display: block; width: 100%; }
-  a.btn {
+  .yb-intro .preview img { display: block; width: 100%; }
+  .yb-intro a.btn, #article-container .yb-intro a.btn {
     display: inline-block; background: #2f6f4f; color: #fff; text-decoration: none;
     border-radius: 6px; padding: 10px 22px; font-size: 14px;
   }
-  a.btn:hover { background: #38865f; }
-  .files { margin-top: 20px; font-size: 12px; color: #7d878d; line-height: 2; }
-  .files a { color: #9fc4a8; text-decoration: none; }
-  .files a:hover { text-decoration: underline; }
+  .yb-intro a.btn:hover, #article-container .yb-intro a.btn:hover { background: #38865f; }
+  .yb-intro .files, #article-container .yb-intro .files {
+    margin-top: 20px; font-size: 12px; color: #7d878d; line-height: 2;
+  }
+  .yb-intro .files a, #article-container .yb-intro .files a { color: #9fc4a8; text-decoration: none; }
+  .yb-intro .files a:hover, #article-container .yb-intro .files a:hover { text-decoration: underline; }
 </style>
-</head>
-<body>
+<div class="yb-intro">
   <div class="card">
     <h1>仪表盘数字模板工具</h1>
     <p class="sub">基于底图叠加 DSEG7 数码管字体图层，直接改数字即可合成<br>
@@ -52,5 +51,4 @@
       <a href="fonts/DSEG7Classic-Bold.woff2">DSEG7 字体</a>
     </div>
   </div>
-</body>
-</html>
+</div>
