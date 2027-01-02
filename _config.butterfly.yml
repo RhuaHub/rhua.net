@@ -1116,7 +1116,7 @@ CDN:
   option:
     # 自托管 Font Awesome：主题默认走 jsdelivr，大陆移动网络常不可达，
     # 会导致所有图标（含移动端汉堡菜单）不渲染。文件已 vendor 到 source/fontawesome/。
-    fontawesome: /fontawesome/css/all.min.css
+    fontawesome: /fontawesome/css/all.subset.css
     # abcjs_basic_js:
     # activate_power_mode:
     # algolia_js:
