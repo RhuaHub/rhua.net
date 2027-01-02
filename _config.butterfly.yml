@@ -20,7 +20,8 @@ nav:
 # 纯文字导航：不挂 Font Awesome 图标，避免模板感
 menu:
   首页: /
-  工具: /tools/
+  退货截图: /th/
+  仪表盘: /yb/
   # 产品: /product/   （ICP 备案前下架，备案后取消本行注释即可恢复）
   标签: /tags/
   关于: /about/
@@ -1118,7 +1119,7 @@ CDN:
   option:
     # 自托管 Font Awesome：主题默认走 jsdelivr，大陆移动网络常不可达，
     # 会导致所有图标（含移动端汉堡菜单）不渲染。文件已 vendor 到 source/fontawesome/。
-    fontawesome: /fontawesome/css/all.subset.css
+    fontawesome: /fontawesome/css/all.min.css
     # abcjs_basic_js:
     # activate_power_mode:
     # algolia_js:

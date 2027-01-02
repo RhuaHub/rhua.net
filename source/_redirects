@@ -21,12 +21,13 @@
 # 浏览器默认请求 /favicon.ico，实际图标在 /img/favicon-hua.ico。
 /favicon.ico  /img/favicon-hua.ico  200
 
-# 截图管家与仪表盘数字模板已并入 /tools/box/，旧入口统一 301 回归
-/th   /tools/box/plugins/th/index.html   301
-/th/* /tools/box/plugins/th/:splat       301
-/yb   /tools/box/plugins/yb/index.html   301
-/yb/* /tools/box/plugins/yb/:splat       301
+# 工具箱已下线（2027-01-02）：仅保留「网购退货截图生成器」与「仪表盘数字模板工具」，
+# 源文件回到 source/th、source/yb，短路径 200 直出，不再跳 /tools/box/plugins/。
+/th   /th/index.html   200
+/yb   /yb/index.html   200
 
-# 2026-12-29 工具栏页取消，点开工具栏直接进工具箱
-/tools   /tools/box/  301
-/tools/  /tools/box/  301
+# 旧工具箱入口统一 301 回首页，不留死链
+/tools        /  301
+/tools/       /  301
+/tools/box    /  301
+/tools/box/*  /  301
