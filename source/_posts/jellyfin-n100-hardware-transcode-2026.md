@@ -1,7 +1,7 @@
 ---
 title: Jellyfin 硬解调通：N100 核显转码，4K 不再让 CPU 打满
 date: 2026-11-01 22:25:00
-cover: /img/cover/cover-jellyfin.jpg
+cover: /img/cover/cover-jellyfin.webp
 description: 用 N100 小主机跑 Jellyfin，软解 4K 直接 CPU 满载、风扇狂转、手机端一卡一卡。这篇把硬解调通的全过程写清楚：N100 核显能解什么不能解什么、容器怎么放行 /dev/dri、Jellyfin 后台那几个开关怎么勾、怎么用 intel_gpu_top 确认真的在硬解，以及 HDR 发灰、绿屏、字幕触发转码这几个坑。
 keywords: Jellyfin硬解,N100转码,Jellyfin VAAPI,核显转码,docker jellyfin,4K转码,Intel QSV,家庭影音
 tags:

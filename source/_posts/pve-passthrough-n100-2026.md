@@ -1,7 +1,7 @@
 ---
 title: PVE 核显与网卡直通：N100 一机多系统，我踩过的四个坑和最终形态
 date: 2026-11-04 10:30:00
-cover: /img/cover/cover-pve.jpg
+cover: /img/cover/cover-pve.webp
 description: N100 跑 PVE，一台机器当三台用：PVE 本体 + OpenWrt 软路由 + NAS。这篇讲清两条直通路线怎么选——核显给 LXC 共享还是 VFIO 直通给 VM、网卡怎么直通给 OpenWrt，以及 IOMMU 分组、管理口丢失、VPU 没权限、直通后开不了机这四个我实际踩过的坑。
 keywords: PVE直通,PVE核显直通,Intel GVT,N100 PVE,IOMMU分组,网卡直通,PVE OpenWrt,PVE NAS,虚拟化NAS,软路由NAS一体
 tags:

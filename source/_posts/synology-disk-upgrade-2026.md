@@ -1,7 +1,7 @@
 ---
 title: 群晖换盘实录：4T×2 换 8T×2，十六小时重建和三个差点毁数据的瞬间
 date: 2026-11-02 22:00:00
-cover: /img/cover/cover-migrate.jpg
+cover: /img/cover/cover-migrate.webp
 description: 双盘 RAID1 从 4T 升到 8T，看上去只是「拔一块插一块」，实际是两个十六小时的重建窗口，中间任何一个误判都可能把剩下那一块也带走。这篇写清哪些阵列能在线扩、换盘前必须做的四件事、真实时间线怎么估，以及同批次盘、USB 中转、扩容没做完就重启这三个差点翻车的地方。
 keywords: 群晖扩容,群晖换硬盘,SHR扩容,RAID1扩容,RAID重建时间,群晖迁移新硬盘,NAS扩容,黑群晖换盘
 tags:

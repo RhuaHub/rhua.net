@@ -1,7 +1,7 @@
 ---
 title: 2.5G 组网最小成本：交换机、网卡、猫棒怎么配才不浪费
 date: 2026-11-16 21:10:00
-cover: /img/cover/cover-25g-network.jpg
+cover: /img/cover/cover-25g-network.webp
 description: 换了 2.5G  NAS 却发现速度没变？多半是链路上有一环还是 1G。这篇先讲什么时候 2.5G 是白花钱，再给三档可抄的组网方案与规格矩阵，附 iperf3 打流判读方法、SMB 多队列设置，以及猫棒发热、假 2.5G 交换机、USB 网卡四个最常见的坑。价格注明采集日期。
 keywords: 2.5G组网,2.5G交换机,2.5G网卡,猫棒,iperf3,NAS升速,双2.5G,SMB多队列,链路瓶颈
 tags:

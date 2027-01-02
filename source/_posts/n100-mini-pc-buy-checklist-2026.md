@@ -1,7 +1,7 @@
 ---
 title: N100 迷你主机怎么挑：AES-NI / VT-d / 双 2.5G，弱电箱一机多用的硬指标
 date: 2026-11-16 21:00:00
-cover: /img/cover/cover-n100-mini-pc.jpg
+cover: /img/cover/cover-n100-mini-pc.webp
 description: N100 迷你主机型号一大堆，参数看着都像，买回来才发现没 AES-NI、BIOS 关着 VT-d、只有一个网口。这篇按三个硬指标把候选机型筛一遍，讲清每项影响什么、怎么核对，再算一遍准系统 + 内存 + 硬盘的总账和弱电箱部署的四个坑。规格依据公开信息整理，价格注明采集日期。
 keywords: N100迷你主机,N100怎么选,AES-NI,VT-d,双2.5G,弱电箱,PVE软路由,16G DDR4,准系统
 tags:

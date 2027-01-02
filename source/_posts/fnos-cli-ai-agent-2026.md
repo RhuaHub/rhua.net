@@ -1,7 +1,7 @@
 ---
 title: 给 NAS 装个 AI 管家：fnOS CLI 接上 Agent，用说话的方式管文件
 date: 2026-11-02 21:40:00
-cover: /img/cover/cover-fnos-cli.jpg
+cover: /img/cover/cover-fnos-cli.webp
 description: 飞牛 fnOS 在 9 月底的 1.2.0800 里放出了 fnOS CLI，Agent 可以通过 OAuth 授权直接接管 NAS 的文件、相册、Docker 和系统管理，全程不用把密码交出去。这篇写清安装、授权、验证的完整链路，三个真实能用的场景，以及一次性授权码、写操作确认、公网暴露这几个必须守住的边界。
 keywords: 飞牛fnOS,fnOS CLI,AI NAS,AI Agent 管理NAS,OAuth授权,NAS自动化,fnOS Skills,Docker管理
 tags:

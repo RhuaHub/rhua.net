@@ -1,7 +1,7 @@
 ---
 title: NAS 上最值得装的 8 个 Docker 应用：2026 清单，附内存门槛
 date: 2026-12-17 20:00:00
-cover: /img/cover/cover-fnos-cli.jpg
+cover: /img/cover/cover-fnos-cli.webp
 description: 不堆应用商店截图，只留装完会天天用的 8 个自托管服务。每个都标了解决什么、资源门槛和最容易踩的坑，再给一份先装什么、后装什么的安装顺序与内存预算。
 keywords: NAS Docker,NAS必装Docker,自托管应用,Docker Compose,NAS应用推荐,Portainer,Pi-hole,Vaultwarden,NAS内存占用
 tags:

@@ -1,7 +1,7 @@
 ---
 title: NAS 备份的最后一环：用 restic 把数据加密送到异地
 date: 2026-11-01 22:10:00
-cover: /img/cover/cover-restic.jpg
+cover: /img/cover/cover-restic.webp
 description: RAID 只能防硬盘坏，防不了误删、勒索和整机失火。这篇写我怎么用 restic + 对象存储做异地备份：为什么选它而不是 rsync、腾讯云/Backblaze/R2 三家成本算清楚、初始化与保留策略、恢复演练怎么做，以及 prune 烧钱、密码丢失这两个真会要命的坑。
 keywords: restic备份,NAS异地备份,restic rclone,S3备份,3-2-1备份原则,restic prune,对象存储备份,数据备份方案
 tags:

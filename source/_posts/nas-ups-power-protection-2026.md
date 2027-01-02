@@ -1,7 +1,7 @@
 ---
 title: NAS 最怕的不是硬盘坏，是突然断电：UPS 怎么选、怎么配自动关机
 date: 2026-12-31 16:00:00
-cover: /img/cover/cover-first-week.jpg
+cover: /img/cover/cover-first-week.webp
 description: UPS 不是为了让 NAS 断电后接着跑，而是给它争取几分钟把写入收尾、停掉容器、优雅关机。把 VA 和 W 怎么换算、正弦波要不要买、自动关机怎么联动讲清楚，再给一份按功耗估续航的算法。
 keywords: NAS UPS,UPS怎么选,NAS断电保护,UPS自动关机,NUT,UPS VA和W,NAS不停电,UPS续航计算
 tags:

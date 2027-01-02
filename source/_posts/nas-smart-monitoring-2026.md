@@ -1,7 +1,7 @@
 ---
 title: 硬盘要坏之前会先说话：NAS 上真正该盯的 8 个 SMART 指标
 date: 2026-11-02 22:20:00
-cover: /img/cover/cover-smart.jpg
+cover: /img/cover/cover-smart.webp
 description: 硬盘很少有「突然就死」的，多数在挂掉前一两周就开始在 SMART 里留痕迹。这篇把 8 个真正有判断价值的指标拆开讲：哪些数字必须为 0、哪些要看增长趋势、为什么 CRC 错误往往不是盘的问题，以及一套能跑在群晖上的定时监控脚本和绿黄红三档处置标准。
 keywords: SMART,硬盘预警,SMART指标,群晖SMART检测,smartctl,NAS硬盘监控,硬盘坏的前兆,硬盘健康检测
 tags:

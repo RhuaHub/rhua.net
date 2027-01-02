@@ -1,7 +1,7 @@
 ---
 title: NAS 买完才开始花钱：电费、硬盘、备份，三年持有成本怎么算
 date: 2026-12-19 20:00:00
-cover: /img/cover/cover-buy-timing.jpg
+cover: /img/cover/cover-buy-timing.webp
 description: 机器只是第一笔。用公开报价与常见功耗区间搭一个可套用的估算模型，把 4 盘位 NAS 三年的电费、硬盘、备份和订阅成本摊开，顺带说清哪些钱该省、哪些钱省了会出事。
 keywords: NAS电费,NAS持有成本,NAS一年多少钱,NAS功耗,NAS备份成本,私有云成本,NAS三年成本
 tags:

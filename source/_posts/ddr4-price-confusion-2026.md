@@ -1,7 +1,7 @@
 ---
 title: 同一个 16G 内存，180 和 980 都有人报：2026 年 11 月攒 NAS 的内存账
 date: 2026-11-02 21:20:00
-cover: /img/cover/cover-ddr4.jpg
+cover: /img/cover/cover-ddr4.webp
 description: 12 月还没到，16G DDR4 的报价已经能差出五倍：1688 白牌 180、闲鱼中位 445、电商零售 480、前段时间的高点 980。这篇把四个价格口径拆开，算清 N100 到底该配多少内存、哪一笔能省哪一笔不能省，以及机械盘、内存、固态三条完全反向的购买时机。
 keywords: 内存涨价,DDR4涨价,16G内存多少钱,NAS内存,DDR4还是DDR5,DIY NAS配置单,二手内存,固态涨价
 tags:

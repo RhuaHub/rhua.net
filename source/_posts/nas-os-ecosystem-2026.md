@@ -1,7 +1,7 @@
 ---
 title: NAS 系统怎么选：群晖 / 威联通 / 飞牛 / 绿联，生态、不锁盘和迁移成本一次讲清
 date: 2026-12-12 20:55:00
-cover: /img/cover/cover-barebone.jpg
+cover: /img/cover/cover-barebone.webp
 description: 买 NAS 表面挑硬件，实际挑系统。这篇把 DSM 7.4、QTS 6.1、fnOS 1.2、UGOS Pro 的容器与虚拟机、相册与 AI、硬盘绑定政策摊开对比，再算一笔跨品牌迁移的账——同品牌拔盘能走，跨品牌只能拷，群晖的盘插飞牛还卡在 mdadm 外壳上。版本与政策注明核对日期。
 keywords: NAS系统对比,群晖DSM,威联通QTS,飞牛fnOS,绿联UGOS,NAS迁移,不锁盘,Docker NAS,NAS选系统
 tags:

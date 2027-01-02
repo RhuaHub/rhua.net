@@ -1,7 +1,7 @@
 ---
 title: NAS RAID 怎么组：RAID 1 / 5 / 6 / 10 和 SHR，容量、风险、重建一次算清
 date: 2026-12-30 20:00:00
-cover: /img/cover/cover-bay-count.jpg
+cover: /img/cover/cover-bay-count.webp
 description: 盘位买回来，第一道选择题就是 RAID。把 4TB×4 在几种阵列下的可用容量、允许坏几块盘、重建期间的风险摊成一张表，顺带说清为什么 SHR 适合混盘、以及为什么无论如何都还得再做一份备份。
 keywords: NAS RAID,RAID1,RAID5,RAID6,RAID10,群晖SHR,RAID容量计算,RAID重建,NAS阵列怎么选
 tags:

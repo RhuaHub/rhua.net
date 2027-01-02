@@ -1,7 +1,7 @@
 ---
 title: 550 块的 14T「企业盘」捡不捡：清零盘、矿盘、叠瓦盘一次验穿
 date: 2026-11-04 10:35:00
-cover: /img/cover/cover-usedhdd.jpg
+cover: /img/cover/cover-usedhdd.webp
 description: 硬盘涨价潮把二手市场催熟成了骗子市场：550 元的 14T「专用盘」多半是叠瓦，通电两万小时的盘被固件清零成「99 新」。这篇把清零盘、矿盘、扩容盘、叠瓦盘四类坑的识别方法一次讲清——四个必查的 SMART 数字、两个互相矛盾的口径、三处 SN 比对，以及到手必做的全盘慢扫。
 keywords: 二手硬盘避坑,清零盘,矿盘,叠瓦盘,SMR CMR 区别,二手企业盘,硬盘验货,CrystalDiskInfo,闲鱼硬盘,硬盘涨价
 tags:
