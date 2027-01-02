@@ -1142,3 +1142,7 @@ a {
     margin-top: 40px;
   }
 }
+
+/* ---------- 导航栏已下线（2027-01-02）----------
+   菜单清空后 Butterfly 仍会渲染 #nav 容器，这里整条隐藏，工具靠短链直达。 */
+#nav, #toggle-menu { display: none !important; }

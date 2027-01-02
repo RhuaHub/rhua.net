@@ -17,14 +17,14 @@ nav:
   # Whether to fix navigation bar
   fixed: false
 
-# 纯文字导航：不挂 Font Awesome 图标，避免模板感
-menu:
-  首页: /
-  退货截图: /th/
-  仪表盘: /yb/
-  # 产品: /product/   （ICP 备案前下架，备案后取消本行注释即可恢复）
-  标签: /tags/
-  关于: /about/
+# 导航栏已下线（2027-01-02）：菜单清空，并在 /css/rhua-refined.css 隐藏整条 #nav。
+# 工具改由短链直达 /th/、/yb/；如需恢复导航，把下面的项取消注释即可。
+menu: {}
+#  首页: /
+#  退货截图: /th/
+#  仪表盘: /yb/
+#  标签: /tags/
+#  关于: /about/
 
 # --------------------------------------
 # Code Blocks Settings
